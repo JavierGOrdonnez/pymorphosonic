@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pymorphosonic"
+version = "0.2.0"
+description = "oSPARC computational service: PySONIC/MorphoSONIC fibre simulation with LUT domain safety + provenance"
+requires-python = ">=3.9,<3.10"
+# SPEC C2/V9np: numeric stack frozen to the v0.1.2 pins until baselines pass.
+# matplotlib is plotting-only (not a numeric dependency): modern range kept.
+dependencies = [
+    "numpy==1.26.2",
+    "scipy==1.11.4",
+    "NEURON==8.2.3",
+    "matplotlib>=3.5,<4",
+    "PySONIC @ git+https://github.com/tjjlemaire/PySONIC.git@6ee5e571edba358dbfa8436c066846fc5d787632",
+    "MorphoSONIC @ git+https://github.com/tjjlemaire/MorphoSONIC.git@19c86216da7939065bc6e719c03d41024a21c3ca",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

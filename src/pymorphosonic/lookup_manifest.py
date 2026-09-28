@@ -119,43 +119,45 @@ def verify_manifest(manifest: Mapping, lookups_dir: Path) -> list:
     return problems
 
 
-# ── image-only helpers (require PySONIC) ─────────────────────────────────────
+# ── lookup pickle loader ──────────────────────────────────────────────────────
+#
+# Pinned-pysonic format (measured in image 0.1.2, 2026-09-28): the .pkl holds a
+# plain dict {"refs": {a,f,A,Q,fs: ndarrays}, "tables": {var: ndarray}}. It
+# unpickles with numpy alone (no PySONIC import needed). EffectiveVariablesLookup
+# reports dims (1, 1, nA, nQ, nfs) and extrapolate=False.
 
 
-def _attr(obj, *names, required=True):
-    for name in names:
-        if hasattr(obj, name):
-            return getattr(obj, name)
-    if required:
-        raise AttributeError(
-            f"lookup object {type(obj).__name__} has none of {names}; "
-            "inspect the pinned PySONIC lookup layout and extend this loader"
-        )
-    return None
+def _infer_neuron_model(stem: str) -> str:
+    """FHnode_lookups_32nm_500kHz -> FHnode; raise if not inferable."""
+    for sep in ("_lookups", "_lkp"):
+        if sep in stem:
+            return stem.split(sep, 1)[0]
+    raise ValueError(
+        f"cannot infer neuron model from file name {stem!r}; pass --neuron-model"
+    )
+
+
+def _first(value) -> float:
+    if hasattr(value, "flat"):
+        return float(value.flat[0])
+    return float(next(iter(value)))
 
 
 def load_pkl_entry(path: Path, *, domain_class: str = "reference", generator=None,
                    fiber_models=None, neuron_model=None) -> dict:
-    """Read one pickled SONIC lookup (image-only) into a manifest entry."""
+    """Read one pickled SONIC lookup into a manifest entry."""
+    import pickle  # local: mirrors pickle-time numpy dependency only here
+
     path = Path(path)
-    try:  # prefer the PySONIC loader of the pinned install
-        from PySONIC.lookup import LookupTable  # noqa: WPS433
-
-        lkp = LookupTable.load(str(path))
-    except Exception:  # pylint: disable=broad-except
-        import pickle  # noqa: WPS433
-
-        with path.open("rb") as fp:
-            lkp = pickle.load(fp)
-
-    a_m = float(_attr(lkp, "a", "aref"))
-    f_hz = float(_attr(lkp, "f", "fref"))
-    a_grid = _attr(lkp, "A", "Aref")
-    qm_grid = _attr(lkp, "Q", "Qref")
-    fs_grid = _attr(lkp, "fs", "fsref")
-    model = neuron_model or str(_attr(lkp, "pneuron", "neuron", required=False) or "FHnode")
-    if hasattr(model, "name"):
-        model = str(model.name)
+    with path.open("rb") as fp:
+        data = pickle.load(fp)
+    refs = data.get("refs") if isinstance(data, dict) else None
+    if not refs or not {"a", "f", "A", "Q", "fs"} <= set(refs):
+        raise ValueError(
+            f"{path.name}: unexpected pickle layout (expected dict with 'refs' "
+            "axes a/f/A/Q/fs); refusing to guess (SPEC V11yv)"
+        )
+    model = neuron_model or _infer_neuron_model(path.stem)
     models = fiber_models or DEFAULT_FIBER_MODELS_BY_NEURON.get(model)
     if not models:
         raise ValueError(
@@ -167,11 +169,11 @@ def load_pkl_entry(path: Path, *, domain_class: str = "reference", generator=Non
         sha256=sha256_file(path),
         neuron_model=model,
         fiber_models=models,
-        sonophore_radius_m=a_m,
-        frequency_hz=f_hz,
-        a_grid_pa=a_grid,
-        qm_grid_cm2=qm_grid,
-        fs_grid=fs_grid,
+        sonophore_radius_m=_first(refs["a"]),
+        frequency_hz=_first(refs["f"]),
+        a_grid_pa=refs["A"],
+        qm_grid_cm2=refs["Q"],
+        fs_grid=refs["fs"],
         domain_class=domain_class,
         generator=generator,
     )
@@ -184,20 +186,43 @@ def main(argv=None) -> int:
     parser.add_argument("--domain-class", default="reference", choices=["reference", "extended"])
     parser.add_argument("--command", default="", help="generation command recorded in provenance")
     parser.add_argument("--revision", default="", help="generator source revision")
+    parser.add_argument("--neuron-model", default=None, help="override model identity")
+    parser.add_argument("--include", action="append", default=None,
+                        help="only this file name (repeatable); guards against "
+                             "ambiguous same-identity variants (20celsius etc.)")
+    parser.add_argument("--skip-unmatched", action="store_true",
+                        help="skip tables whose neuron model is unknown (e.g. Cm_lkp)")
     args = parser.parse_args(argv)
 
     pkls = sorted(args.lookups_dir.glob("*.pkl"))
+    if args.include:
+        wanted = set(args.include)
+        found = {p.name for p in pkls}
+        missing = sorted(wanted - found)
+        if missing:
+            print(f"ERROR: --include files not present: {missing}", file=sys.stderr)
+            return 1
+        pkls = [p for p in pkls if p.name in wanted]
     if not pkls:
         print(f"no lookup .pkl files under {args.lookups_dir}", file=sys.stderr)
         return 2
-    entries = [
-        load_pkl_entry(
-            pkl,
-            domain_class=args.domain_class,
-            generator={"command": args.command, "revision": args.revision},
-        )
-        for pkl in pkls
-    ]
+    entries = []
+    for pkl in pkls:
+        try:
+            entries.append(load_pkl_entry(
+                pkl,
+                domain_class=args.domain_class,
+                generator={"command": args.command, "revision": args.revision},
+                neuron_model=args.neuron_model,
+            ))
+        except ValueError as err:
+            if not args.skip_unmatched:
+                print(f"ERROR: {pkl.name}: {err}", file=sys.stderr)
+                return 1
+            print(f"SKIP: {pkl.name}: {err}", file=sys.stderr)
+    if not entries:
+        print("no manifest-able lookup tables", file=sys.stderr)
+        return 2
     manifest = build_manifest(entries, lookups_dir=str(args.lookups_dir))
     problems = verify_manifest(manifest, args.lookups_dir)
     if problems:

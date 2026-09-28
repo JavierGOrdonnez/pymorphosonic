@@ -56,6 +56,7 @@ Validate + modernize the pymorphosonic oSPARC computational service. Accept a si
 | R3me | LUT identity + known domains | fixed 500 kHz; a∈{16,32}nm; axes A,Qm,fs; 32nm table max A = 600 kPa (51 pts), 16nm = 3500 kPa; fs axis 0.01-1.0 (100 pts) | colleague doc + scripts/generate_fhnode_lookup.py:61-69 + user confirmation 2026-09-28 |
 | R4hp | does bounded Unmyel run work? | YES — fiber 173, 2175 nodes, adaptive CVODE, TPULSE=1ms, T_SIM_MS=5ms, 29.04s wall, 0/1 activated | LMS SPEC §R R10yf + HANDOFF 2026-09-16 |
 | R5ys | exists generator for unmyelinated/Sundt LUT? | NO in-repo evidence; generate_fhnode_lookup.py is FHnode(myel)-only; unmyel lookup identity unresolved (T18) | repo scan 2026-09-28 |
+| R6rg | are the golden LUT blobs obtainable? | NO from GitHub: PySONIC LFS objects missing on remote ("remote missing object" 9b69c78.., breaks uv lock/pip clone). Recovered all 22 .pkl (789 MB) from local image 0.1.2@sha256:89c0ef71; staged vendor/lookups/0.1.2/ (untracked; >100MB files + GitHub LFS quota ⇒ storage decision = user gate). Golden 32nm table: sha256 9c5177ef…, A 0→600 kPa n=51, Q −1.9e-3→1.0e-3 C/m², fs 0.01→1 n=100, extrapolate=False | uv lock failure 2026-09-28 + probe of image 0.1.2 |
 
 ## §T
 
@@ -72,9 +73,9 @@ T8vg  | x  | add lookup_guard pre-sim domain checks; loud per-node reject       
 T9ws  | .  | probe out-of-range behavior in pinned image; record verdict §R/§B          | V14br,I.lut
 T10fd | x  | add service-owned sources.GammaAcousticSource in runner path               | V5gr,V12xn,I.adapter
 T11em | x  | unit tests: A*gamma identity, zero/uniform/gaussian fields, node match     | V12xn,I.adapter
-T12ud | .  | add pyproject.toml; runtime/dev split; PySONIC+MorphoSONIC git pins        | V8tp,V9np
-T13qv | .  | generate uv.lock; rework Dockerfile to uv sync --frozen; keep py3.9.10     | V8tp,V9np
-T14sd | .  | remove per-job venv/pip route from wrapper; run in image env              | V8tp
+T12ud | x  | add pyproject.toml; runtime/dev split; PySONIC+MorphoSONIC git pins        | V8tp,V9np
+T13qv | ~  | generate uv.lock; rework Dockerfile to uv sync --frozen; keep py3.9.10     | V8tp,V9np
+T14sd | x  | remove per-job venv/pip route from wrapper; run in image env              | V8tp
 T15qs | .  | CI docker integration: built image + smoke bundle; assert exit+schema      | V1rj,V3bm,V4bv
 T16wr | .  | regenerate 16nm LUT; grid-point compare vs bundled; tolerance report       | V11yv,V13sb
 T17qe | .  | generate extended-pressure 32nm LUT; old-range equiv + new-range checks    | V5gr,V10eh

@@ -10,8 +10,7 @@ echo   Workdir : "$(pwd)"
 echo "..."
 echo
 
-# package resolution (src layout): /home/scu/src/pymorphosonic
-export PYTHONPATH="/home/scu/src${PYTHONPATH:+:$PYTHONPATH}"
+# package pymorphosonic is installed into the locked /opt/venv (uv sync --frozen)
 
 # ── oSPARC lifecycle; any phase failing => non-zero exit, no success zip ──
 python3 -m pymorphosonic setup

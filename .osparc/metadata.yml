@@ -2,7 +2,7 @@ name: pymorphosonic
 key: simcore/services/comp/pymorphosonic
 type: computational
 integration-version: 1.0.0
-version: 0.1.2
+version: 0.2.0
 description: pymorphosonic
 contact: moyasans@itis.swiss
 thumbnail: https://github.com/ITISFoundation/osparc-assets/blob/cb43207b6be2f4311c93cd963538d5718b41a023/assets/default-thumbnail-cookiecutter-osparc-service.png?raw=true

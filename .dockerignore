@@ -5,6 +5,9 @@
 !service.cli/
 !docker/
 !.osparc/
+!vendor/
+!pyproject.toml
+!uv.lock
 
 # Common
 README.md

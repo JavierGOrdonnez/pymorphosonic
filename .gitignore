@@ -190,3 +190,8 @@ cython_debug/
 #  and can be added to the global gitignore or merged into this file.  For a more nuclear
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
+references/input.zip
+
+# vendored golden LUT blobs (789 MB, recovered from pymorphosonic:0.1.2 image;
+# GitHub LFS objects missing upstream + >100MB files — storage decision pending, see SPEC R6rg)
+vendor/

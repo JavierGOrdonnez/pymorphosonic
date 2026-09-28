@@ -1,7 +1,7 @@
 version: '3.7'
 services:
   pymorphosonic:
-    image: simcore/services/comp/pymorphosonic:0.1.2
+    image: simcore/services/comp/pymorphosonic:0.2.0
     volumes:
-      - ${PWD}/validation/input:/input
-      - ${PWD}/validation/output:/output
+      - ${BUNDLE_DIR:-${PWD}/validation/input}:/input
+      - ${OUT_DIR:-${PWD}/validation/output}:/output
