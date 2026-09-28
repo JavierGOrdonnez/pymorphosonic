@@ -4,17 +4,16 @@ set -o errexit
 set -o nounset
 IFS=$(printf '\n\t')
 
-cd /home/scu/src/pymorphosonic
-
 echo "starting service as"
 echo   User    : "$(id "$(whoami)")"
 echo   Workdir : "$(pwd)"
 echo "..."
 echo
 
-# ----------------------------------------------------------------
+# package resolution (src layout): /home/scu/src/pymorphosonic
+export PYTHONPATH="/home/scu/src${PYTHONPATH:+:$PYTHONPATH}"
 
-env
-python3 main.py setup
-/bin/sh main.sh
-python3 main.py teardown
+# ── oSPARC lifecycle; any phase failing => non-zero exit, no success zip ──
+python3 -m pymorphosonic setup
+python3 -m pymorphosonic run
+python3 -m pymorphosonic teardown

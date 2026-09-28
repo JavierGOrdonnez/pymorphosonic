@@ -1,0 +1,93 @@
+# pymorphosonic SPEC
+
+scope: deterministic, provenance-bearing MorphoSONIC/PySONIC fibre simulation service on oSPARC — contract, LUT domain safety, uv modernization, validation
+parent: osparc-services (standalone service repo; LMSUltrasoundPipeline is external dependency)
+ph-project: Pymorphosonic Service Validation
+
+## §G
+
+Validate + modernize the pymorphosonic oSPARC computational service. Accept a simulation bundle (fibre geometry + nodewise pressure/gamma + protocol params), run PySONIC/MorphoSONIC fibre simulations, emit results + provenance. Enforce lookup-table (LUT) domain safety before any expensive or invalid simulation. Boundary: this service repo only; LMS pipeline work is tracked as external gates.
+
+## §C
+
+- C1 LUT fixed f_US = 500 kHz; a ∈ {16, 32} nm; variable LUT axes = A (Pa), Qm, fs ∈ (0,1].
+- C2 Scientific stack frozen: Py 3.9.10, NEURON 8.2.3, PySONIC 6ee5e57, MorphoSONIC 19c8621 until baseline suite passes.
+- C3 LUTs bundled in image; user-supplied LUT input is not a supported surface.
+- C4 Pickle bytes ⊥ regression oracle; comparisons use derived observables + per-observable tolerances.
+- C5 Paper reproduction runs use reference-domain LUT (A ≤ 600 kPa); LMS high-amplitude runs use extended-LUT identity. ⊥ silent mixing.
+- C6 Unmyelinated population runs only after bounded single-fibre path passes (2175-node case).
+- C7 oSPARC ports input_1/output_1 + output_data.zip retained for platform compatibility.
+- C8 Uploaded arbitrary main.py path = deprecated legacy smoke route only; supported route = service-owned runner from declared bundle.
+
+## §I
+
+- I.env: INPUT_FOLDER + OUTPUT_FOLDER env contract (osparc computational service mount rule).
+- I.cli: service.cli/run -> execute.sh -> python3 -m pymorphosonic {setup|run|teardown}; entrypoint.sh host-uid remap preserved.
+- I.io-in: input_1 zip. Legacy: main.py + axon_details + gamma_dicts. Target: manifest.json + axon_details + gamma_dicts + params.
+- I.io-out: $OUTPUT_FOLDER/output_data.zip containing results/neuron_sims.pickle + provenance.json + validation_report.json.
+- I.lut: /opt/PySONIC/PySONIC/lookups/*.pkl + one lookups-manifest.json, bundled in image.
+- I.lutcheck: pymorphosonic.lookup_guard.validate_drives(params, manifest) -> raises LookupRangeError with per-node diagnostic.
+- I.adapter: pymorphosonic.sources.GammaAcousticSource — service-owned GammaSource+AbstractAcousticSource subclass, module-level, picklable.
+- I.metadata: .osparc/metadata.yml ports + .osparc/runtime.yml path mapping stay authoritative for compose labels.
+
+## §V
+
+- V1rj Every failure (missing env, bad bundle, dependency error, simulation error, packaging error) exits non-zero and packages NO success output.
+- V2fn Mounted INPUT_FOLDER is never mutated; extraction happens in a disposable workspace.
+- V3bm Service writes result files only under OUTPUT_FOLDER (no hardcoded /home/scu/work paths in service code).
+- V4bv Every successful run emits output_data.zip with results/ + provenance.json + validation_report.json (I.io-out layout).
+- V5gr Pre-simulation: every local drive A_node = A * gamma_node lies within the loaded LUT's pressure grid domain; else reject loudly pre-sim (I.lutcheck).
+- V6mw Pre-simulation: LUT identity (neuron model, radius a, f_US) matches requested fibre config; mismatch = loud reject.
+- V7fm Unmyelinated runs fail pre-sim if their required LUT is absent or model-incompatible. ⊥ reusing FHnode table as assumption.
+- V8tp Production deps resolve only from committed uv.lock via uv sync --frozen; ⊥ per-job pip install and mutable ~/.venv reuse.
+- V9np No upgrades of Py/NEURON/PySONIC/MorphoSONIC pins until T15-T19 baselines pass; upgrades are one-axis-at-a-time follow-on tasks.
+- V10eh Paper-repro artifacts record reference-domain LUT identity (V11yv digest) distinct from extended-LUT identity.
+- V11yv Every bundled LUT has a manifest entry: SHA256, axis grids (A/Qm/fs), radius, f_US, neuron model, generator rev, command. Run provenance cites loaded table digest.
+- V12xn gamma dict keys/lengths exactly match the simulated fibre's node sections; chunked runs share one absolute pressure reference across chunks.
+- V13sb CI LUT regression fails on: manifest/hash mismatch, grid-point value drift beyond tolerance, or acceptance of an out-of-range drive request.
+- V14br ? Out-of-range behavior (clamp vs extrapolate vs error) of pinned runtime is MEASURED, not assumed, before any 32 nm > 600 kPa artifact is treated as valid. Probe = T9.
+
+## §R
+
+| id | q | finding | src |
+|---|---|---|---|
+| R1xp | what happens past LUT A-max? | ? MorphoSONIC feeds LUT coeffs to NEURON FUNCTION_TABLEs; suspected silent clamp to last grid point — MUST be measured (T9,V14br) | colleague LOOKUP_TABLE_RANGE_STATUS doc; MorphoSONIC/core/nmodel.py (cited there) |
+| R2ah | how does LMS drive nodes? | gamma_node = pressure_node / global p_max; local drive = AMPLITUDE * gamma_node | LMS NeuronSim/src/main.py:191-219,340-355 |
+| R3me | LUT identity + known domains | fixed 500 kHz; a∈{16,32}nm; axes A,Qm,fs; 32nm table max A = 600 kPa (51 pts), 16nm = 3500 kPa; fs axis 0.01-1.0 (100 pts) | colleague doc + scripts/generate_fhnode_lookup.py:61-69 + user confirmation 2026-09-28 |
+| R4hp | does bounded Unmyel run work? | YES — fiber 173, 2175 nodes, adaptive CVODE, TPULSE=1ms, T_SIM_MS=5ms, 29.04s wall, 0/1 activated | LMS SPEC §R R10yf + HANDOFF 2026-09-16 |
+| R5ys | exists generator for unmyelinated/Sundt LUT? | NO in-repo evidence; generate_fhnode_lookup.py is FHnode(myel)-only; unmyel lookup identity unresolved (T18) | repo scan 2026-09-28 |
+
+## §T
+
+```
+id    | st | desc                                                      | cites
+T1fz  | x  | harden env validation; propagate nonzero exit; no success output on failure | V1rj,I.cli
+T2hq  | x  | extract input zip into disposable workdir; never mutate INPUT_FOLDER        | V2fn,I.env
+T3df  | x  | route all writes via OUTPUT_FOLDER; define output_data.zip layout           | V3bm,V4bv,I.io-out
+T4ay  | x  | emit provenance.json + validation_report.json per run                     | V4bv,V11yv,I.io-out
+T5tn  | x  | add pytest wrapper-contract suite (env/bundle/failures/output schema)      | V1rj,V2fn,V3bm,V4bv
+T6sa  | x  | add make test/lint targets; wire unit suite into CI; fix README cmds        | T5tn,I.cli
+T7zj  | x  | add lookup_manifest tool: SHA256+axes+identity per bundled LUT             | V11yv,I.lut
+T8vg  | x  | add lookup_guard pre-sim domain checks; loud per-node reject               | V5gr,V6mw,I.lutcheck
+T9ws  | .  | probe out-of-range behavior in pinned image; record verdict §R/§B          | V14br,I.lut
+T10fd | x  | add service-owned sources.GammaAcousticSource in runner path               | V5gr,V12xn,I.adapter
+T11em | x  | unit tests: A*gamma identity, zero/uniform/gaussian fields, node match     | V12xn,I.adapter
+T12ud | .  | add pyproject.toml; runtime/dev split; PySONIC+MorphoSONIC git pins        | V8tp,V9np
+T13qv | .  | generate uv.lock; rework Dockerfile to uv sync --frozen; keep py3.9.10     | V8tp,V9np
+T14sd | .  | remove per-job venv/pip route from wrapper; run in image env              | V8tp
+T15qs | .  | CI docker integration: built image + smoke bundle; assert exit+schema      | V1rj,V3bm,V4bv
+T16wr | .  | regenerate 16nm LUT; grid-point compare vs bundled; tolerance report       | V11yv,V13sb
+T17qe | .  | generate extended-pressure 32nm LUT; old-range equiv + new-range checks    | V5gr,V10eh
+T18xj | .  | unmyelinated LUT identity probe in pinned runtime; document required LUT   | V7fm
+T19ub | .  | unmyel baseline LUT reproduce + bounded-fibre validation run                   | V7fm,V9np,R4hp
+T20wn | .  | rerun affected 32nm >600kPa conditions w/ extended LUT; mark old superseded | V14br,V10eh
+T21km | .  | Figure-3 repro harness (myel + unmyel, reference-domain LUT)               | V10eh,V14br
+T22qr | .  | add VALIDATION.md + evidence ledger + release-gate checklist                   | V14br,V10eh
+T23rf | .  | update .osparc metadata + runtime docs to real bundle/output contract      | I.metadata,I.io-out
+```
+
+## §B
+
+```
+id | date | cause | fix
+```

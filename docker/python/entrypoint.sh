@@ -66,6 +66,13 @@ fi
 
 echo "Starting $* ..."
 echo "  $SC_USER_NAME rights    : $(id "$SC_USER_NAME")"
+
+# oSPARC platform paths-mapping compat (SPEC C7): legacy user code may write
+# to the platform-mapped output_1 path; direct it into the mounted OUTPUT_FOLDER.
+mkdir -p /home/scu/work/inputs /home/scu/work/outputs
+ln -sfn "${INPUT_FOLDER}" /home/scu/work/inputs/input_1
+ln -sfn "${OUTPUT_FOLDER}" /home/scu/work/outputs/output_1
+
 echo "  local dir : $(ls -al)"
 echo "  input dir : $(ls -al "${INPUT_FOLDER}")"
 echo "  output dir : $(ls -al "${OUTPUT_FOLDER}")"
