@@ -43,6 +43,14 @@ build: | compose-spec	## build docker image
 	docker compose build
 
 # To test built service locally -------------------------------------------------------------------------
+.PHONY: test
+test:	## run unit/contract test suite (host python + pytest, no docker)
+	@python3 -m pytest tests -q
+
+.PHONY: test-image
+test-image: build	## run the built image against the local validation bundle
+	docker compose --file docker-compose-local.yml up --exit-code-from pymorphosonic
+
 .PHONY: run-local
 run-local:	## runs image with local configuration
 	docker compose --file docker-compose-local.yml up

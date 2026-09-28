@@ -7,10 +7,17 @@ ComputatiPysonic and Morphosonic
 ```console
 $ make help
 
-$ make build
-$ make info-build
-$ make tests
+$ make test           # unit/contract suite (host python3 + pytest; no docker)
+$ make build          # docker image
+$ make test-image     # run built image against validation/ bundle
+$ make run-local      # interactive local run with validation mounts
 ```
+
+## Validation & scope
+
+- Service contract, LUT domain safety and provenance are specified in [SPEC.md](SPEC.md); scientific scope/limits in [VALIDATION.md](VALIDATION.md).
+- CI runs the contract suite plus the image build on every push/PR.
+- Supported input: simulation bundle with `manifest.json` (service route). The legacy uploaded-`main.py` route is deprecated smoke-test only.
 
 ## Workflow
 

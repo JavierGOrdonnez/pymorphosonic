@@ -3,6 +3,18 @@ name: Build and check image
 on: [push, pull_request]
 
 jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install pytest
+        run: python -m pip install --upgrade pytest
+      - name: Run contract/unit suite (SPEC V1rj,V2fn,V3bm,V4bv,V5gr,V6mw,V7fm,V11yv,V12xn)
+        run: python -m pytest tests -q
+
   verify-image-build:
     runs-on: ubuntu-latest
     steps:
