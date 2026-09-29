@@ -43,6 +43,28 @@ def test_in_range_passes_and_returns_entry():
     assert entry["file"].startswith("FHnode_lookups_32nm")
 
 
+def test_two_tables_prefer_tightest_covering_domain():
+    # V10eh: reference + extended share a/f identity; guard must pick the
+    # tightest table that COVERS the request, deterministically (V5gr).
+    ref = _fh_entry(amax=600e3)
+    ext = _fh_entry(file="FHnode_lookups_32nm_500kHz_ext3500.pkl", amax=3.5e6)
+    for manifest in (_manifest(ref, ext), _manifest(ext, ref)):  # order-independent
+        assert validate_request(_req(amplitude_pa=100e3), manifest)["file"] == ref["file"]
+        picked = validate_request(_req(amplitude_pa=1.5e6), manifest)
+        assert picked["file"] == ext["file"]  # only extended covers 1.5 MPa
+
+
+def test_two_tables_reject_beyond_widest_cites_widest_grid():
+    ref = _fh_entry(amax=600e3)
+    ext = _fh_entry(file="FHnode_lookups_32nm_500kHz_ext3500.pkl", amax=3.5e6)
+    m = _manifest(ref, ext)
+    with pytest.raises(LookupRangeError) as exc:
+        validate_request(_req(amplitude_pa=4.0e6), m)
+    # diagnostic cites the best achievable grid (extended), never silently passes
+    assert "3500000" in str(exc.value)
+    assert ext["file"] in str(exc.value)
+
+
 def test_above_pressure_domain_rejected():
     m = _manifest(_fh_entry())
     with pytest.raises(LookupRangeError, match="exceeds LUT pressure grid"):

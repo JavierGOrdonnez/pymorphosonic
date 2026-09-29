@@ -71,22 +71,47 @@ def _axis(entry: Mapping, name: str) -> Mapping:
     return axis
 
 
+def _a_span(entry: Mapping) -> tuple:
+    axis = _axis(entry, "A_Pa")
+    return float(axis["min"]), float(axis["max"])
+
+
+def _covers(entry: Mapping, request: SimRequest) -> bool:
+    """True if the request lies inside this table's fs + A_node grids."""
+    fs_axis = _axis(entry, "fs")
+    if request.fs < float(fs_axis["min"]) or request.fs > float(fs_axis["max"]):
+        return False
+    lo, hi = _a_span(entry)
+    return request.amp_node_min >= lo and request.amp_node_max <= hi
+
+
+def _identity_matches(entry: Mapping, request: SimRequest) -> bool:
+    if request.fiber_model not in (entry.get("fiber_models") or []):
+        return False
+    if not _close(float(entry.get("sonophore_radius_m", -1.0)), request.sonophore_radius_m):
+        return False
+    return _close(float(entry.get("frequency_hz", -1.0)), request.frequency_hz)
+
+
 def find_lookup(request: SimRequest, entries: Sequence[Mapping]) -> Optional[Mapping]:
     """Return the manifest entry serving this request, or None.
 
     Identity match requires: fibre model supported, sonophore radius equal,
-    carrier frequency equal (SPEC C1/V6mw).
+    carrier frequency equal (SPEC C1/V6mw). Among identity-matched tables
+    (e.g. reference-domain and extended-pressure variants of the same a/f,
+    SPEC V10eh), the table must COVER the request (V5gr) and the tightest
+    pressure domain wins — most conservative table choice, deterministic
+    regardless of manifest order.
     """
-    for entry in entries:
-        models = entry.get("fiber_models") or []
-        if request.fiber_model not in models:
-            continue
-        if not _close(float(entry.get("sonophore_radius_m", -1.0)), request.sonophore_radius_m):
-            continue
-        if not _close(float(entry.get("frequency_hz", -1.0)), request.frequency_hz):
-            continue
-        return entry
-    return None
+    matched = [e for e in entries if _identity_matches(e, request)]
+    covering = [e for e in matched if _covers(e, request)]
+    if not covering:
+        if not matched:
+            return None
+        # nothing serves the request: surface the WIDEST identity table so the
+        # rejection diagnostic names the best achievable grid
+        return max(matched, key=lambda e: _a_span(e)[1] - _a_span(e)[0])
+    return min(covering, key=lambda e: _a_span(e)[1] - _a_span(e)[0])
 
 
 def _describe(request: SimRequest) -> str:
