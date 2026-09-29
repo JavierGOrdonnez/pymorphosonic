@@ -31,6 +31,7 @@ Legend: `valid` = evidence below · `unvalidated` = no evidence yet ·
 | 2026-09-29 | 3 | out-of-domain (1.5 MPa) rejected pre-sim by built image: rc=1, guard cites grid + measured-saturation, no zip | /tmp g2 log | valid |
 | 2026-09-29 | 3 | legacy fixture route (2 fibres, real LMS main.py): rc=0; root-written 15 MB pickle ADOPTED into results/ (fix §B B5vr); zip schema ok, route=legacy | validation/input-legacy + /tmp g3 log | valid |
 | 2026-09-29 | 1 | 56 contract/unit tests green (adds gamma-coercion + legacy root-adoption regressions) | tests/ @ repo HEAD | valid |
+| 2026-09-29 | 2 | V13sb pipeline-fidelity PASS: 32 nm/500 kHz grid regenerated node-for-node with pinned stack (14841 runs, ~2.3 h, 20 cores); V drift max 7.5e-2 mV / mean 2.7e-3 mV; every table's max drift ≤ 5.1e-4 of span (gates: V ≤0.1/≤0.01 mV, tables ≤1e-2 rel) | regen c9a982366ee14891 vs golden 9c5177ef5c23829b; validation/lut-equivalence/equiv32-vs-golden.json | valid — generator is faithful; tolerance report is the T16wr equivalence artifact |
 | — | 4 | Fig-3 reproduction (10 µm myel 1 ms / 0.8 µm unmyel 10 ms @ 120 kPa) | harness T21km | *pending* |
 | — | 2 | unmyelinated LUT identity + reproduction | T18xj/T19ub | *unblocked 2026-09-29 — pinned stack ships UnmyelinatedFiber + SUseg reference LUTs (SPEC R7un); service still fails closed (V7fm) until T18xj vendors+routes SUseg* |
 
