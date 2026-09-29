@@ -195,3 +195,11 @@ references/input.zip
 # vendored golden LUT blobs (789 MB, recovered from pymorphosonic:0.1.2 image;
 # GitHub LFS objects missing upstream + >100MB files — storage decision pending, see SPEC R6rg)
 vendor/
+
+# local integration scratch (CI-equivalent runs)
+ci_out/
+leg_out/
+oor_out/
+oor_in/
+validation/output/*
+!validation/output/.gitkeep
