@@ -1,0 +1,114 @@
+{
+  "a": "vendor/lookups/generated/FHnode_lookups_32nm_500kHz_ext3500.pkl",
+  "b": "vendor/lookups/0.1.2/FHnode_lookups_32nm_500kHz.pkl",
+  "a_sha256": "d248faf9c62c283f196bad754e9491dd3eeef465ced82a2a8d63f5ed365dfb15",
+  "b_sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+  "identity_match": {
+    "a": true,
+    "f": true,
+    "Q": true,
+    "fs": true
+  },
+  "shared_A_nodes": 51,
+  "drift": {
+    "V": {
+      "max_abs": 0.07480740595434554,
+      "mean_abs": 0.0027063867981470505,
+      "rel_max_vs_range": 0.00017798901924530658
+    },
+    "alphah": {
+      "max_abs": 53.51399740797933,
+      "mean_abs": 0.27735408681108686,
+      "rel_max_vs_range": 0.0005118799163610587
+    },
+    "alpham": {
+      "max_abs": 67.79818263376364,
+      "mean_abs": 4.58176856476225,
+      "rel_max_vs_range": 0.00015348991299959832
+    },
+    "alphan": {
+      "max_abs": 3.767141765831184,
+      "mean_abs": 0.2157057511874062,
+      "rel_max_vs_range": 0.00016365644507104098
+    },
+    "alphap": {
+      "max_abs": 1.130234456677499,
+      "mean_abs": 0.06169917808500156,
+      "rel_max_vs_range": 0.00016785435459430032
+    },
+    "betah": {
+      "max_abs": 11.556539396724474,
+      "mean_abs": 0.5943414347985858,
+      "rel_max_vs_range": 0.0004433006707303547
+    },
+    "betam": {
+      "max_abs": 188.38057068153284,
+      "mean_abs": 1.8329691181275118,
+      "rel_max_vs_range": 0.00039512431664308285
+    },
+    "betan": {
+      "max_abs": 23.999666563606297,
+      "mean_abs": 0.18089577665974513,
+      "rel_max_vs_range": 0.00041683653650609754
+    },
+    "betap": {
+      "max_abs": 43.11463640412694,
+      "mean_abs": 0.2424175949033458,
+      "rel_max_vs_range": 0.0004641542031267691
+    }
+  },
+  "worst_by_A": {
+    "V": {
+      "A_node_index_max": 48,
+      "A_value": 420669.47090827615,
+      "drift": 0.07480740595434554
+    },
+    "alphah": {
+      "A_node_index_max": 48,
+      "A_value": 420669.47090827615,
+      "drift": 53.51399740797933
+    },
+    "alpham": {
+      "A_node_index_max": 50,
+      "A_value": 599999.9999999997,
+      "drift": 67.79818263376364
+    },
+    "alphan": {
+      "A_node_index_max": 50,
+      "A_value": 599999.9999999997,
+      "drift": 3.767141765831184
+    },
+    "alphap": {
+      "A_node_index_max": 50,
+      "A_value": 599999.9999999997,
+      "drift": 1.130234456677499
+    },
+    "betah": {
+      "A_node_index_max": 29,
+      "A_value": 14419.279880884314,
+      "drift": 11.556539396724474
+    },
+    "betam": {
+      "A_node_index_max": 48,
+      "A_value": 420669.47090827615,
+      "drift": 188.38057068153284
+    },
+    "betan": {
+      "A_node_index_max": 48,
+      "A_value": 420669.47090827615,
+      "drift": 23.999666563606297
+    },
+    "betap": {
+      "A_node_index_max": 48,
+      "A_value": 420669.47090827615,
+      "drift": 43.11463640412694
+    }
+  },
+  "tolerances": {
+    "V_max_abs_mV": 0.1,
+    "V_mean_abs_mV": 0.01,
+    "gate_rel_max": 0.01
+  },
+  "violations": [],
+  "ok": true
+}

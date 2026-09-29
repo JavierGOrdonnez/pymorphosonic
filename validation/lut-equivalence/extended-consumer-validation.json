@@ -1,0 +1,76 @@
+{
+  "ext_file": "/gen/FHnode_lookups_32nm_500kHz_ext3500.pkl",
+  "ext_A_max_pa": 3500000.0000000005,
+  "ext_A_nodes": 75,
+  "swap_ok": true,
+  "loaded_A_nodes": 75,
+  "old_range_peak_gold_mV": 82.85585088759645,
+  "old_range_peak_ext_mV": 82.84567130919102,
+  "old_range_peak_delta_mV": 0.010179578405427492,
+  "old_range_pointwise_dVm_mv_info_only": 18.85465132418466,
+  "table_V_eff_rise_beyond_edge_mV": -58.47250852694239,
+  "table_moves": true,
+  "new_range_fiber_peaks_ext": {
+    "650000.0": {
+      "peak_abs_mV": 212.92754975040717,
+      "peak_Qm": 0.0014032730687079
+    },
+    "1000000.0": {
+      "peak_abs_mV": 212.91246855733604,
+      "peak_Qm": 0.00140329344386264
+    },
+    "1500000.0": {
+      "peak_abs_mV": 212.9411567986285,
+      "peak_Qm": 0.00140328230540096
+    },
+    "2000000.0": {
+      "peak_abs_mV": 212.96984365981638,
+      "peak_Qm": 0.0014032973897431843
+    },
+    "2500000.0": {
+      "peak_abs_mV": 212.9372488832881,
+      "peak_Qm": 0.0014032504028527772
+    },
+    "3000000.0": {
+      "peak_abs_mV": 212.91620634136652,
+      "peak_Qm": 0.001403312502653741
+    },
+    "3400000.0": {
+      "peak_abs_mV": 212.9115594578272,
+      "peak_Qm": 0.001403278350295098
+    }
+  },
+  "new_range_fiber_peaks_golden_clamped": {
+    "650000.0": {
+      "peak_abs_mV": 212.94000431604175,
+      "peak_Qm": 0.001403270796329642
+    },
+    "1000000.0": {
+      "peak_abs_mV": 212.9381846290463,
+      "peak_Qm": 0.0014032825223303815
+    },
+    "1500000.0": {
+      "peak_abs_mV": 212.9570715201167,
+      "peak_Qm": 0.0014033065275563578
+    },
+    "2000000.0": {
+      "peak_abs_mV": 212.94495079468726,
+      "peak_Qm": 0.001403269478315376
+    },
+    "2500000.0": {
+      "peak_abs_mV": 212.97598742941824,
+      "peak_Qm": 0.0014032941658559436
+    },
+    "3000000.0": {
+      "peak_abs_mV": 212.94029177227745,
+      "peak_Qm": 0.0014032805554226972
+    },
+    "3400000.0": {
+      "peak_abs_mV": 212.93831257550795,
+      "peak_Qm": 0.0014032634028438204
+    }
+  },
+  "note": "fiber-level plateau above ~600 kPa is MODEL PHYSICS (mechano-charge saturates <=100 kPa at a=32nm fs=1): true-ext interpolation and golden clamping agree within ~0.03 mV there; the extended LUT's value is in-grid semantics + honest provenance, not different numbers in this saturated regime",
+  "violations": [],
+  "ok": true
+}
