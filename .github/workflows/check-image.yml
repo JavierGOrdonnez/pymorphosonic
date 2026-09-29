@@ -17,9 +17,18 @@ jobs:
 
   verify-image-build:
     runs-on: ubuntu-latest
+    env:
+      LOOKUPS_REPO_TOKEN: ${{ secrets.LOOKUPS_REPO_TOKEN }}
     steps:
       - name: Checkout repo content
         uses: actions/checkout@v2
+      - name: Fetch golden LUT blobs (private LFS repo, SPEC R6rg)
+        if: env.LOOKUPS_REPO_TOKEN != ''
+        env:
+          LOOKUPS_REPO_URL: https://x-access-token:${{ secrets.LOOKUPS_REPO_TOKEN }}@github.com/JavierGOrdonnez/pymorphosonic-lookups.git
+        run: |
+          git lfs install  # must smudge: pointer stubs are rejected fail-closed
+          sh scripts/fetch_lookups.sh
       - name: LUT blobs present?
         id: luts
         run: |
@@ -49,8 +58,17 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
     runs-on: ubuntu-latest
     needs: unit-tests
+    env:
+      LOOKUPS_REPO_TOKEN: ${{ secrets.LOOKUPS_REPO_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch golden LUT blobs (private LFS repo, SPEC R6rg)
+        if: env.LOOKUPS_REPO_TOKEN != ''
+        env:
+          LOOKUPS_REPO_URL: https://x-access-token:${{ secrets.LOOKUPS_REPO_TOKEN }}@github.com/JavierGOrdonnez/pymorphosonic-lookups.git
+        run: |
+          git lfs install  # must smudge: pointer stubs are rejected fail-closed
+          sh scripts/fetch_lookups.sh
       - name: LUT blobs present?
         id: luts
         run: |
