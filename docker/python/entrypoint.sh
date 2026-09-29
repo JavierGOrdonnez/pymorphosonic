@@ -64,6 +64,11 @@ else
     find / \( -path /proc -o -path /sys \) -prune -o -user "$SC_USER_ID" -exec chown --no-dereference "$SC_USER_NAME" {} \;
 fi
 
+# Restore default IFS: with IFS='\n\t', "$*" joined the command into separate
+# LINES ("/bin/sh" / "-c" / "run") instead of one command — a latent
+# cookiecutter bug the old image only survived by accident (noisy `-c: not
+# found` errors while `run` happened to resolve via PATH).
+IFS=' '
 echo "Starting $* ..."
 echo "  $SC_USER_NAME rights    : $(id "$SC_USER_NAME")"
 

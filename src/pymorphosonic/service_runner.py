@@ -54,6 +54,20 @@ def _load_pickle(path: Path):
         return pickle.load(fp)
 
 
+def _coerce_gamma_arrays(gamma_dicts: list) -> list:
+    """Normalize gamma members to numpy arrays at the service boundary.
+
+    MorphoSONIC's GammaSource calls v.min() per section (numpy API); producers
+    that pickle plain lists would otherwise crash deep inside simulate().
+    """
+    import numpy as np
+
+    return [
+        {section: np.asarray(values, dtype=float) for section, values in gd.items()}
+        for gd in gamma_dicts
+    ]
+
+
 def _fiber_models(axon_details: list) -> list:
     models = []
     for idx, ad in enumerate(axon_details):
@@ -85,7 +99,7 @@ def run_service(bundle: Path, results_dir: Path, params: dict) -> dict:
     """
     bundle = Path(bundle)
     axon_details = _load_pickle(bundle / params["axon_file"])
-    gamma_dicts = _load_pickle(bundle / params["gamma_file"])
+    gamma_dicts = _coerce_gamma_arrays(_load_pickle(bundle / params["gamma_file"]))
     _check_node_alignment(axon_details, gamma_dicts)
     models = _fiber_models(axon_details)
 

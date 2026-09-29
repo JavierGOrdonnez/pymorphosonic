@@ -58,6 +58,16 @@ def _mk_bundle(tmp_path, amplitude):
     return mpath
 
 
+def test_gamma_lists_coerced_to_arrays():
+    # MorphoSONIC GammaSource.gamma_range calls v.min() per section (numpy API);
+    # plain-list producers must be normalized at the boundary.
+    import numpy as np
+
+    out = service_runner._coerce_gamma_arrays([{"node": [0.0, 0.5, 1.0]}])
+    assert isinstance(out[0]["node"], np.ndarray)
+    assert out[0]["node"].min() == 0.0 and out[0]["node"].max() == 1.0
+
+
 def test_guard_blocks_before_heavy_import(tmp_path, monkeypatch):
     mpath = _mk_bundle(tmp_path, amplitude=1.5e6)
     monkeypatch.setenv("PYMORPHOSONIC_LOOKUPS_MANIFEST", str(mpath))

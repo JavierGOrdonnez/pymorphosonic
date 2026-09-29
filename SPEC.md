@@ -39,7 +39,7 @@ Validate + modernize the pymorphosonic oSPARC computational service. Accept a si
 - V5gr Pre-simulation: every local drive A_node = A * gamma_node lies within the loaded LUT's pressure grid domain; else reject loudly pre-sim (I.lutcheck).
 - V6mw Pre-simulation: LUT identity (neuron model, radius a, f_US) matches requested fibre config; mismatch = loud reject.
 - V7fm Unmyelinated runs fail pre-sim if their required LUT is absent or model-incompatible. ⊥ reusing FHnode table as assumption.
-- V8tp Production deps resolve only from committed uv.lock via uv sync --frozen; ⊥ per-job pip install and mutable ~/.venv reuse.
+- V8tp Production deps resolve only from committed uv.lock via uv sync --frozen; PySONIC/MorphoSONIC run as pinned source checkouts (their setup.py `packages=['PySONIC']` omits subpackages → non-editable wheels are broken; mirrors 0.1.2 editable install). ⊥ per-job pip install and mutable ~/.venv reuse.
 - V9np No upgrades of Py/NEURON/PySONIC/MorphoSONIC pins until T15-T19 baselines pass; upgrades are one-axis-at-a-time follow-on tasks.
 - V10eh Paper-repro artifacts record reference-domain LUT identity (V11yv digest) distinct from extended-LUT identity.
 - V11yv Every bundled LUT has a manifest entry: SHA256, axis grids (A/Qm/fs), radius, f_US, neuron model, generator rev, command. Run provenance cites loaded table digest.
@@ -92,4 +92,7 @@ T23rf | .  | update .osparc metadata + runtime docs to real bundle/output contra
 ```
 id | date | cause | fix
 B1up | 2026-09-28 | 32nm LUT grid ends at 600 kPa while sweeps applied 1.5-3.5 MPa; pinned runtime SILENTLY saturates above the grid (never raises): measured drift 0.038 mV vs 49.5 mV/300 kPa in-grid sensitivity, non-monotonic => results in affected figures were silently invalid, not errors | V5gr,V14br
+B2up | 2026-09-29 | modernization refuted 3 hidden-env assumptions: (1) uv venvs lack implicit setuptools (NEURON nrnivmodl imports pkg_resources); (2) PySONIC/MorphoSONIC setup.py declares packages=['<top>'] only → non-editable wheels DROP subpackages (uv rejects git+editable); (3) PySONIC __init__ imports .plt → mpl API removed in 3.5 (register_cmap) + undeclared runtime deps requests/seaborn | V8tp,V9np (all pinned/mirrored from 0.1.2)
+B3dk | 2026-09-29 | entrypoint sets IFS=newline, so "$*" joined /bin/sh -c run into 3 separate lines; container 'run' worked in 0.1.2 only by accident (stray `run` resolved via PATH after `-c: not found` noise) | restore IFS=' ' before $* in entrypoint (V1rj lifecycle integrity)
+B4wq | 2026-09-29 | MorphoSONIC GammaSource.gamma_range requires numpy arrays (v.min()); list-producing bundles crash deep in simulate(); also stage_inputs let zip members silently clobber explicit loose manifests | service boundary coerces gamma→numpy (I.adapter); loose files now win over archive (I.io-in)
 ```

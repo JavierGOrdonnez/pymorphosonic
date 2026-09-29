@@ -63,23 +63,20 @@ jobs:
       - name: Build image
         if: steps.luts.outputs.present == 'true'
         run: docker build -f docker/python/Dockerfile --target production -t pymorphosonic:ci .
-      - name: Run service-route smoke bundle (exit code + output schema)
+      # Runs through the REAL entrypoint: uid remapping from the mounted dirs'
+      # owner + platform paths-mapping symlinks, so output files land owned by
+      # the runner uid.
+      - name: Service-route smoke (exit code + output schema)
         if: steps.luts.outputs.present == 'true'
         run: |
           set -euo pipefail
-          mkdir -p ci_out
+          mkdir -p ci_out validation/smoke
           chmod -R 777 ci_out validation/smoke
           docker run --rm \
-            -v "$PWD/validation/smoke:/input:ro" \
+            -v "$PWD/validation/smoke:/input" \
             -v "$PWD/ci_out:/output" \
             -e INPUT_FOLDER=/input -e OUTPUT_FOLDER=/output \
-            --entrypoint /bin/sh pymorphosonic:ci \
-            -c 'mkdir -p /home/scu/work/inputs /home/scu/work/outputs \
-                && ln -sfn /input /home/scu/work/inputs/input_1 \
-                && ln -sfn /output /home/scu/work/outputs/output_1 \
-                && python3 -m pymorphosonic setup \
-                && python3 -m pymorphosonic run \
-                && python3 -m pymorphosonic teardown'
+            pymorphosonic:ci run
           test -f ci_out/output_data.zip
           python3 - <<'PY'
           import json, zipfile
@@ -94,12 +91,24 @@ jobs:
           assert prov["lookup"]["sha256"], "provenance must cite loaded LUT digest"
           print("integration smoke OK:", sorted(names))
           PY
+      - name: Legacy-route smoke (deprecated C8 route, 2 fibres)
+        if: steps.luts.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p leg_out
+          chmod -R 777 leg_out validation/input-legacy
+          docker run --rm \
+            -v "$PWD/validation/input-legacy:/input" \
+            -v "$PWD/leg_out:/output" \
+            -e INPUT_FOLDER=/input -e OUTPUT_FOLDER=/output \
+            pymorphosonic:ci run
+          test -f leg_out/output_data.zip && echo "legacy smoke OK"
       - name: Out-of-domain request must fail pre-sim (V5gr)
         if: steps.luts.outputs.present == 'true'
         run: |
           set -uo pipefail
-          mkdir -p oor_out
-          cp -r validation/smoke oor_in
+          mkdir -p oor_out oor_in
+          cp -r validation/smoke/* oor_in/
           rm -f oor_in/input_bundle.zip  # else its bundled 100 kPa manifest clobbers the edit
           python3 - <<'PY'
           import json, pathlib
@@ -111,10 +120,9 @@ jobs:
           chmod -R 777 oor_out oor_in
           set +e
           docker run --rm \
-            -v "$PWD/oor_in:/input:ro" -v "$PWD/oor_out:/output" \
+            -v "$PWD/oor_in:/input" -v "$PWD/oor_out:/output" \
             -e INPUT_FOLDER=/input -e OUTPUT_FOLDER=/output \
-            --entrypoint /bin/sh pymorphosonic:ci \
-            -c 'python3 -m pymorphosonic setup && python3 -m pymorphosonic run'
+            pymorphosonic:ci run
           rc=$?
           set -e
           test "$rc" -ne 0 && test ! -f oor_out/output_data.zip \

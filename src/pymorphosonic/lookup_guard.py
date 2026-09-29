@@ -132,7 +132,7 @@ def validate_request(request: SimRequest, manifest: Mapping) -> Mapping:
             f"local drive A_node=[{request.amp_node_min!r},{request.amp_node_max!r}]Pa "
             f"(A * gamma) exceeds LUT pressure grid [{lo},{hi}]Pa of table "
             f"'{entry.get('file')}'. Out-of-range simulation is rejected: the pinned "
-            "runtime may silently clamp (SPEC R1xp/V14br). "
+            "runtime SILENTLY saturates past the grid edge (measured, SPEC R1xp/B1up). "
             f"request: {_describe(request)}"
         )
     return entry
