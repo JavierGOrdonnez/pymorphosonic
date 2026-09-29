@@ -36,6 +36,9 @@ sys.path.insert(0, "/opt/pysonic-src/scripts")  # pinned generator
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--mode", choices=["equiv32", "extended", "gen16nm", "smoke"], required=True)
+parser.add_argument("--neuron", choices=["fh", "useg"], default="fh",
+                    help="fh=FrankenhaeuserHuxleyNode (myelinated node) | "
+                         "useg=SundtSegment (unmyelinated C-fibre segment)")
 parser.add_argument("--golden", default="/validation/lookup-ref/FHnode_lookups_32nm_500kHz.pkl")
 parser.add_argument("--out", required=True)
 parser.add_argument("--amax-pa", type=float, default=3.5e6, help="extension ceiling (mode=extended)")
@@ -45,7 +48,7 @@ args = parser.parse_args()
 
 from PySONIC.constants import DQ_LOOKUP  # noqa: E402
 from PySONIC.core import NeuronalBilayerSonophore  # noqa: E402
-from PySONIC.neurons import FrankenhaeuserHuxleyNode  # noqa: E402
+from PySONIC.neurons import FrankenhaeuserHuxleyNode, SundtSegment  # noqa: E402
 from PySONIC.utils import logger  # noqa: E402
 from run_lookups import computeAStimLookup  # noqa: E402
 
@@ -53,8 +56,11 @@ import logging  # noqa: E402
 
 logger.setLevel(logging.INFO)
 
-pneuron = FrankenhaeuserHuxleyNode()
-assert pneuron.name == "FHnode", f"unexpected neuron model {pneuron.name!r}"
+_NEURONS = {"fh": (FrankenhaeuserHuxleyNode, "FHnode"),
+            "useg": (SundtSegment, "SUseg")}
+pneuron_cls, want_name = _NEURONS[args.neuron]
+pneuron = pneuron_cls()
+assert pneuron.name == want_name, f"unexpected neuron model {pneuron.name!r}"
 
 if args.mode == "smoke":
     # tiny calibration grid: 3 A x 3 Q x 2 fs — validates the whole chain fast
