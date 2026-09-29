@@ -177,7 +177,22 @@ def run_route(state: dict, env: Mapping[str, str]) -> dict:
                 f"legacy user code {entry.name} exited with {proc.returncode}; "
                 "no success output will be packaged (V1rj)"
             )
-        return {"params": {"route": ROUTE_LEGACY, "entrypoint": entry.name}, "lookup_entry": None}
+        # 0.1.2-era user code (real LMS main.py) writes artifacts to the
+        # OUTPUT_FOLDER ROOT, via its hardcoded platform path that the
+        # entrypoint symlinks in. Move loose artifacts into results/ so both
+        # routes share one zip layout (V4bv); control files are not artifacts.
+        output_dir = Path(state["output_folder"])
+        control = {OUTPUT_ZIP, "provenance.json", "validation_report.json"}
+        moved = []
+        for src in sorted(output_dir.iterdir()):
+            if src.is_file() and src.name not in control:
+                shutil.move(str(src), str(results_dir / src.name))
+                moved.append(src.name)
+        return {
+            "params": {"route": ROUTE_LEGACY, "entrypoint": entry.name,
+                       "adopted_root_files": moved},
+            "lookup_entry": None,
+        }
 
     raise ServiceError(f"unknown route {route!r}")
 

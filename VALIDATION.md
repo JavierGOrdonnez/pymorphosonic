@@ -26,12 +26,13 @@ Legend: `valid` = evidence below · `unvalidated` = no evidence yet ·
 | 2026-09-28 | 2 | PySONIC Git-LFS objects MISSING on GitHub remote; golden LUTs recoverable ONLY from image `pymorphosonic:0.1.2@sha256:89c0ef71…` (22 tables, 789 MB → vendor/lookups/0.1.2) | SPEC §R6rg; uv lock failure log | valid (finding) |
 | 2026-09-28 | 2 | golden 32 nm/500 kHz table digested: sha256 `9c5177ef…`, A-grid 0→600 kPa (n=51), Q −1.9e-3→1.0e-3 C/m², fs 0.01→1 (n=100) | vendor/lookups/0.1.2 + manifest tool | valid — confirms colleague range finding numerically |
 | 2026-09-28 | 2 | out-of-grid behavior MEASURED in pinned runtime: NEVER raises past 600 kPa; response saturates (drift 0.038 mV vs 49.5 mV/300 kPa in-grid sensitivity; non-monotonic ⇒ silent clamp, not extrapolation) | scripts/probe_lut_clamp.py + validation/out-of-range/probe-0.1.2.json (§B B1up) | valid (finding) |
-| 2026-09-28 | 3 | image 0.2.0 built via `uv sync --frozen` + build-time manifest | docker build log | *pending* |
-| — | 3 | service-route smoke bundle runs end-to-end in built image; output_data.zip schema + provenance cites LUT digest | validation/smoke/ | *pending* |
-| — | 3 | out-of-domain request rejected pre-sim by built image (non-zero, no zip) | guard integration | *pending* |
-| — | 3 | legacy fixture route smoke (validation/input) | compose-local run | *pending* |
+| 2026-09-29 | 3 | image 0.2.0 final build: `uv sync --frozen --no-editable` + source-checkout stack + build-time manifest | digest sha256:2f77056b…; valid chain also verified in-image (mpl 2.2.5, PySONIC/MorphoSONIC/plt imports, libnrnmech.so, manifest A_max 600 kPa) | valid |
+| 2026-09-29 | 3 | service-route smoke via REAL entrypoint: rc=0, zip = results/+provenance+report, provenance cites LUT `9c5177ef…` domain max 600 kPa; output uid = host uid (entrypoint remap works) | validation/smoke/ + /tmp g1 log | valid |
+| 2026-09-29 | 3 | out-of-domain (1.5 MPa) rejected pre-sim by built image: rc=1, guard cites grid + measured-saturation, no zip | /tmp g2 log | valid |
+| 2026-09-29 | 3 | legacy fixture route (2 fibres, real LMS main.py): rc=0; root-written 15 MB pickle ADOPTED into results/ (fix §B B5vr); zip schema ok, route=legacy | validation/input-legacy + /tmp g3 log | valid |
+| 2026-09-29 | 1 | 56 contract/unit tests green (adds gamma-coercion + legacy root-adoption regressions) | tests/ @ repo HEAD | valid |
 | — | 4 | Fig-3 reproduction (10 µm myel 1 ms / 0.8 µm unmyel 10 ms @ 120 kPa) | harness T21km | *pending* |
-| — | 2 | unmyelinated LUT identity + reproduction | T18xj/T19ub | *pending — service fails closed meanwhile (V7fm)* |
+| — | 2 | unmyelinated LUT identity + reproduction | T18xj/T19ub | *unblocked 2026-09-29 — pinned stack ships UnmyelinatedFiber + SUseg reference LUTs (SPEC R7un); service still fails closed (V7fm) until T18xj vendors+routes SUseg* |
 
 ## Status of existing scientific artifacts (as of 2026-09-28)
 

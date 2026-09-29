@@ -55,6 +55,7 @@ Validate + modernize the pymorphosonic oSPARC computational service. Accept a si
 | R2ah | how does LMS drive nodes? | gamma_node = pressure_node / global p_max; local drive = AMPLITUDE * gamma_node | LMS NeuronSim/src/main.py:191-219,340-355 |
 | R3me | LUT identity + known domains | fixed 500 kHz; a∈{16,32}nm; axes A,Qm,fs; 32nm table max A = 600 kPa (51 pts), 16nm = 3500 kPa; fs axis 0.01-1.0 (100 pts) | colleague doc + scripts/generate_fhnode_lookup.py:61-69 + user confirmation 2026-09-28 |
 | R4hp | does bounded Unmyel run work? | YES — fiber 173, 2175 nodes, adaptive CVODE, TPULSE=1ms, T_SIM_MS=5ms, 29.04s wall, 0/1 activated | LMS SPEC §R R10yf + HANDOFF 2026-09-16 |
+| R7un | is unmyelinated enablement possible at pinned revs? | YES — MorphoSONIC@19c8621 ships UnmyelinatedFiber (Sundt2015, _pneuron=getPointNeuron('SUseg')) and PySONIC@6ee5e57 ships its reference LUTs SUseg_lookups_32nm_500kHz.pkl + SUseg_lookups_fs1.00.pkl; earlier 'no LUT exists' was about this repo's old whitelist, not the pinned stack. T18/T19 = vendor SUseg table + route it through guard | direct inspection of /opt/{morphosonic,pysonic}-src in image 0.2.0 (2026-09-29) |
 | R5ys | exists generator for unmyelinated/Sundt LUT? | NO in-repo evidence; generate_fhnode_lookup.py is FHnode(myel)-only; unmyel lookup identity unresolved (T18) | repo scan 2026-09-28 |
 | R6rg | are the golden LUT blobs obtainable? | NO from GitHub: PySONIC LFS objects missing on remote ("remote missing object" 9b69c78.., breaks uv lock/pip clone). Recovered all 22 .pkl (789 MB) from local image 0.1.2@sha256:89c0ef71; staged vendor/lookups/0.1.2/ (untracked; >100MB files + GitHub LFS quota ⇒ storage decision = user gate). Golden 32nm table: sha256 9c5177ef…, A 0→600 kPa n=51, Q −1.9e-3→1.0e-3 C/m², fs 0.01→1 n=100, extrapolate=False | uv lock failure 2026-09-28 + probe of image 0.1.2 |
 
@@ -74,9 +75,9 @@ T9ws  | x  | probe out-of-range behavior in pinned image; record verdict §R/§B
 T10fd | x  | add service-owned sources.GammaAcousticSource in runner path               | V5gr,V12xn,I.adapter
 T11em | x  | unit tests: A*gamma identity, zero/uniform/gaussian fields, node match     | V12xn,I.adapter
 T12ud | x  | add pyproject.toml; runtime/dev split; PySONIC+MorphoSONIC git pins        | V8tp,V9np
-T13qv | ~  | generate uv.lock; rework Dockerfile to uv sync --frozen; keep py3.9.10     | V8tp,V9np
+T13qv | x  | generate uv.lock; rework Dockerfile to uv sync --frozen; keep py3.9.10     | V8tp,V9np
 T14sd | x  | remove per-job venv/pip route from wrapper; run in image env              | V8tp
-T15qs | .  | CI docker integration: built image + smoke bundle; assert exit+schema      | V1rj,V3bm,V4bv
+T15qs | x  | CI docker integration: built image + smoke bundle; assert exit+schema      | V1rj,V3bm,V4bv
 T16wr | .  | regenerate 16nm LUT; grid-point compare vs bundled; tolerance report       | V11yv,V13sb
 T17qe | .  | generate extended-pressure 32nm LUT; old-range equiv + new-range checks    | V5gr,V10eh
 T18xj | .  | unmyelinated LUT identity probe in pinned runtime; document required LUT   | V7fm
@@ -95,4 +96,5 @@ B1up | 2026-09-28 | 32nm LUT grid ends at 600 kPa while sweeps applied 1.5-3.5 M
 B2up | 2026-09-29 | modernization refuted 3 hidden-env assumptions: (1) uv venvs lack implicit setuptools (NEURON nrnivmodl imports pkg_resources); (2) PySONIC/MorphoSONIC setup.py declares packages=['<top>'] only → non-editable wheels DROP subpackages (uv rejects git+editable); (3) PySONIC __init__ imports .plt → mpl API removed in 3.5 (register_cmap) + undeclared runtime deps requests/seaborn | V8tp,V9np (all pinned/mirrored from 0.1.2)
 B3dk | 2026-09-29 | entrypoint sets IFS=newline, so "$*" joined /bin/sh -c run into 3 separate lines; container 'run' worked in 0.1.2 only by accident (stray `run` resolved via PATH after `-c: not found` noise) | restore IFS=' ' before $* in entrypoint (V1rj lifecycle integrity)
 B4wq | 2026-09-29 | MorphoSONIC GammaSource.gamma_range requires numpy arrays (v.min()); list-producing bundles crash deep in simulate(); also stage_inputs let zip members silently clobber explicit loose manifests | service boundary coerces gamma→numpy (I.adapter); loose files now win over archive (I.io-in)
+B5vr | 2026-09-29 | results guard + zip only knew the results/ layout; REAL LMS main.py pickles to OUTPUT_FOLDER root (hardcoded /home/scu/work/outputs/output_1 via entrypoint symlink) → legacy route ran fine but teardown refused success; synthetic tests missed it by writing to results/ themselves | legacy route adopts loose root artifacts into results/ (V4bv one-zip-layout); regression test mirrors real main.py
 ```

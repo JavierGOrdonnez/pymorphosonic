@@ -17,6 +17,12 @@ out.mkdir(parents=True, exist_ok=True)
 (out / 'neuron_sims.pickle').write_bytes(b'pickled')
 """
 
+LEGACY_ROOT_WRITE = """
+import os, pathlib
+# Real LMS main.py writes to the OUTPUT_FOLDER ROOT (hardcoded platform path).
+(pathlib.Path(os.environ['OUTPUT_FOLDER']) / 'neuron_sims.pickle').write_bytes(b'pickled')
+"""
+
 LEGACY_FAILS = "import sys; sys.exit(3)"
 LEGACY_SILENT = "print('no outputs')"
 
@@ -51,6 +57,17 @@ def test_legacy_success_packaged(monkeypatch, tmp_path):
     with zipfile.ZipFile(zip_path) as z:
         names = set(z.namelist())
     assert {"provenance.json", "validation_report.json", "results/neuron_sims.pickle"} <= names
+
+
+def test_legacy_root_written_results_adopted(monkeypatch, tmp_path):
+    # Real LMS main.py pickles to OUTPUT_FOLDER root; the legacy route must
+    # adopt loose root artifacts into results/ and package them (real-fixture
+    # regression: they were silently invisible to the results guard before).
+    inp, out = _mk_input(tmp_path, LEGACY_ROOT_WRITE)
+    assert _run_cli(monkeypatch, tmp_path, inp, out) == (0, 0, 0)
+    with zipfile.ZipFile(out / "output_data.zip") as z:
+        assert {"provenance.json", "validation_report.json",
+                "results/neuron_sims.pickle"} <= set(z.namelist())
 
 
 def test_legacy_user_code_failure_no_zip(monkeypatch, tmp_path):
