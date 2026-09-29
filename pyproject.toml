@@ -9,17 +9,46 @@ description = "oSPARC computational service: PySONIC/MorphoSONIC fibre simulatio
 requires-python = ">=3.9,<3.10"
 # SPEC C2/V9np: numeric stack frozen to the v0.1.2 pins until baselines pass.
 # matplotlib is plotting-only (not a numeric dependency): modern range kept.
+# NOTE: PySONIC/MorphoSONIC are NOT installable wheels at the pinned revs —
+# their setup.py omits subpackages (only editable source trees work, measured
+# 2026-09-28); the image runs pinned source checkouts on PYTHONPATH instead.
+# See SPEC V8tp + docker/python/Dockerfile SC_*_REV pins.
 dependencies = [
     "numpy==1.26.2",
     "scipy==1.11.4",
     "NEURON==8.2.3",
-    "matplotlib>=3.5,<4",
-    "PySONIC @ git+https://github.com/tjjlemaire/PySONIC.git@6ee5e571edba358dbfa8436c066846fc5d787632",
-    "MorphoSONIC @ git+https://github.com/tjjlemaire/MorphoSONIC.git@19c86216da7939065bc6e719c03d41024a21c3ca",
+    # NEURON 8.2.3's nrnivmodl imports pkg_resources; uv venvs have no
+    # implicit setuptools (old pip did) — declare it explicitly.
+    "setuptools>=70,<76",
+    # NOT optional: PySONIC's package __init__ imports .plt, which calls
+    # matplotlib.pyplot.register_cmap — removed in mpl 3.5. The service cannot
+    # even `import PySONIC` under modern matplotlib; pinned to the 0.1.2
+    # version (V9np). Builds from sdist against numpy==1.26.2 at install time.
+    "matplotlib==2.2.5",
+    # Runtime deps of the pinned PySONIC/MorphoSONIC source checkouts
+    # (they are not installed dists, so their requirements are declared here;
+    # versions mirror the 0.1.2 image pins — V9np). jupyter tooling excluded:
+    # compute container, no notebook server.
+    "pandas==2.1.4",
+    "colorlog==6.8.0",
+    "tqdm==4.66.1",
+    "lockfile==0.12.2",
+    "multiprocess==0.70.15",
+    "boltons==23.1.1",
+    "openpyxl==3.1.2",
+    "MarkdownPP==1.5.1",
+    "nbformat==5.9.2",
+    "requests==2.31.0",
+    "seaborn==0.11.2",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+
+[tool.uv]
+# matplotlib 2.2.5 sdist needs numpy headers at build time → build it inside
+# the venv (numpy is installed there first), no isolated build env.
+no-build-isolation-package = ["matplotlib"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
