@@ -44,6 +44,15 @@ def test_stage_extracts_zip_without_touching_input(tmp_path):
     assert sorted(p.name for p in inp.iterdir()) == before  # V2fn
 
 
+def test_stage_prefers_loose_files_over_zip(tmp_path):
+    inp = tmp_path / "input"
+    inp.mkdir()
+    _zip(inp / "job.zip", {"manifest.json": b'{"v": "zip"}'})
+    (inp / "manifest.json").write_text('{"v": "loose"}')
+    bundle = stage_inputs(inp, tmp_path / "work")
+    assert (bundle / "manifest.json").read_text() == '{"v": "loose"}'
+
+
 def test_stage_rejects_unsafe_zip(tmp_path):
     inp = tmp_path / "input"
     inp.mkdir()

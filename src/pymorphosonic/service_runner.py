@@ -18,7 +18,7 @@ from .runner import ServiceError
 
 __all__ = ["params_from_manifest", "run_service"]
 
-DEFAULT_LOOKUPS_MANIFEST = "/opt/PySONIC/PySONIC/lookups/lookups-manifest.json"
+DEFAULT_LOOKUPS_MANIFEST = "/opt/pysonic-src/PySONIC/lookups/lookups-manifest.json"
 
 _REQUIRED = ("sonophore_radius_m", "frequency_hz", "fs", "amplitude_pa", "tpulse_s", "toffset_s")
 

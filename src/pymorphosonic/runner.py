@@ -73,22 +73,29 @@ def _safe_extract(zf: zipfile.ZipFile, dest: Path) -> None:
 def stage_inputs(input_folder: Path, workdir: Path) -> Path:
     """Copy loose files + extract every zip into a disposable bundle dir.
 
-    The mounted input folder is never mutated (V2fn).
+    The mounted input folder is never mutated (V2fn). Loose files take
+    precedence over zip members of the same name (explicit wins over archive).
     """
     bundle = workdir / "bundle"
+    archive = workdir / "archive"
     bundle.mkdir(parents=True, exist_ok=True)
+    archive.mkdir(parents=True, exist_ok=True)
+    for archive_path in sorted(input_folder.rglob("*.zip")):
+        if not zipfile.is_zipfile(archive_path):
+            continue
+        with zipfile.ZipFile(archive_path) as zf:
+            _safe_extract(zf, archive)
+    for item in sorted(archive.rglob("*")):
+        if item.is_file():
+            shutil.copy2(item, bundle / item.relative_to(archive))
     for item in sorted(input_folder.iterdir()):
         if item.name.startswith(".") or item.name == "__pycache__":
             continue
         if item.is_file() and item.suffix.lower() == ".zip":
             continue
         if item.is_file():
+            bundle.mkdir(parents=True, exist_ok=True)
             shutil.copy2(item, bundle / item.name)
-    for archive in sorted(input_folder.rglob("*.zip")):
-        if not zipfile.is_zipfile(archive):
-            continue
-        with zipfile.ZipFile(archive) as zf:
-            _safe_extract(zf, bundle)
     return bundle
 
 

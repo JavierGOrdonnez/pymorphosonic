@@ -5,8 +5,9 @@ importable without PySONIC. The ``load_pkl_entry`` helper runs inside the
 service image where PySONIC is installed and reads a pickled SONIC lookup.
 
 Usage inside image:
-    python3 -m pymorphosonic.lookup_manifest /opt/PySONIC/PySONIC/lookups \
-        --out /opt/PySONIC/PySONIC/lookups/lookups-manifest.json
+    python3 -m pymorphosonic.lookup_manifest /opt/pysonic-src/PySONIC/lookups \
+        --out /opt/pysonic-src/PySONIC/lookups/lookups-manifest.json \
+        --include FHnode_lookups_32nm_500kHz.pkl
 """
 
 from __future__ import annotations
