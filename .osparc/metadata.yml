@@ -1,9 +1,15 @@
 name: pymorphosonic
 key: simcore/services/comp/pymorphosonic
 type: computational
-integration-version: 1.0.0
+integration-version: 2.0.0
 version: 0.2.0
-description: pymorphosonic
+description: >-
+  PySONIC/MorphoSONIC fibre (sonoporation) simulation service. Input: zip with
+  manifest.json + axon_details + gamma_dicts (legacy main.py bundles run as a
+  deprecated smoke route). Every nodewise drive A*gamma is validated against the
+  bundled lookup-table domain before simulation; out-of-domain requests fail
+  loudly. Output: output_data.zip with results/neuron_sims.pickle +
+  provenance.json + validation_report.json. See SPEC.md/VALIDATION.md in repo.
 contact: moyasans@itis.swiss
 thumbnail: https://github.com/ITISFoundation/osparc-assets/blob/cb43207b6be2f4311c93cd963538d5718b41a023/assets/default-thumbnail-cookiecutter-osparc-service.png?raw=true
 authors:

@@ -1,6 +1,6 @@
 name: Build and check image
 
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 
 jobs:
   unit-tests:
@@ -20,15 +20,103 @@ jobs:
     steps:
       - name: Checkout repo content
         uses: actions/checkout@v2
+      - name: LUT blobs present?
+        id: luts
+        run: |
+          if [ -f vendor/lookups/0.1.2/FHnode_lookups_32nm_500kHz.pkl ]; then
+            echo present=true >> "$GITHUB_OUTPUT"
+          else
+            echo present=false >> "$GITHUB_OUTPUT"
+            echo "::warning title=LUT blobs not in git::Golden lookup blobs live outside git (SPEC R6rg: upstream GitHub-LFS objects are missing; storage decision pending). Image build + integration are gated until vendored."
+          fi
       - name: ooil version
+        if: steps.luts.outputs.present == 'true'
         uses: docker://itisfoundation/ci-service-integration-library:latest
         with:
           args: ooil --version
       - name: Assemble docker compose spec
+        if: steps.luts.outputs.present == 'true'
         uses: docker://itisfoundation/ci-service-integration-library:latest
         with:
           args: ooil compose
       - name: Build all images if multiple
+        if: steps.luts.outputs.present == 'true'
         uses: docker://itisfoundation/ci-service-integration-library:latest
         with:
           args: docker compose build
+
+  integration-smoke:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    needs: unit-tests
+    steps:
+      - uses: actions/checkout@v4
+      - name: LUT blobs present?
+        id: luts
+        run: |
+          if [ -f vendor/lookups/0.1.2/FHnode_lookups_32nm_500kHz.pkl ]; then
+            echo present=true >> "$GITHUB_OUTPUT"
+          else
+            echo present=false >> "$GITHUB_OUTPUT"
+            echo "::notice title=Integration skipped::Golden LUT blobs not vendored yet (SPEC R6rg)."
+          fi
+      - name: Build image
+        if: steps.luts.outputs.present == 'true'
+        run: docker build -f docker/python/Dockerfile --target production -t pymorphosonic:ci .
+      - name: Run service-route smoke bundle (exit code + output schema)
+        if: steps.luts.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p ci_out
+          chmod -R 777 ci_out validation/smoke
+          docker run --rm \
+            -v "$PWD/validation/smoke:/input:ro" \
+            -v "$PWD/ci_out:/output" \
+            -e INPUT_FOLDER=/input -e OUTPUT_FOLDER=/output \
+            --entrypoint /bin/sh pymorphosonic:ci \
+            -c 'mkdir -p /home/scu/work/inputs /home/scu/work/outputs \
+                && ln -sfn /input /home/scu/work/inputs/input_1 \
+                && ln -sfn /output /home/scu/work/outputs/output_1 \
+                && python3 -m pymorphosonic setup \
+                && python3 -m pymorphosonic run \
+                && python3 -m pymorphosonic teardown'
+          test -f ci_out/output_data.zip
+          python3 - <<'PY'
+          import json, zipfile
+          with zipfile.ZipFile("ci_out/output_data.zip") as z:
+              names = set(z.namelist())
+              assert {"provenance.json", "validation_report.json"} <= names, names
+              assert any(n.startswith("results/") for n in names), names
+              prov = json.loads(z.read("provenance.json"))
+              report = json.loads(z.read("validation_report.json"))
+          assert report["ok"], report
+          assert prov["route"] == "service", prov
+          assert prov["lookup"]["sha256"], "provenance must cite loaded LUT digest"
+          print("integration smoke OK:", sorted(names))
+          PY
+      - name: Out-of-domain request must fail pre-sim (V5gr)
+        if: steps.luts.outputs.present == 'true'
+        run: |
+          set -uo pipefail
+          mkdir -p oor_out
+          cp -r validation/smoke oor_in
+          rm -f oor_in/input_bundle.zip  # else its bundled 100 kPa manifest clobbers the edit
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("oor_in/manifest.json")
+          m = json.loads(p.read_text())
+          m["simulation"]["amplitude_pa"] = 1.5e6  # > 600 kPa LUT grid
+          p.write_text(json.dumps(m))
+          PY
+          chmod -R 777 oor_out oor_in
+          set +e
+          docker run --rm \
+            -v "$PWD/oor_in:/input:ro" -v "$PWD/oor_out:/output" \
+            -e INPUT_FOLDER=/input -e OUTPUT_FOLDER=/output \
+            --entrypoint /bin/sh pymorphosonic:ci \
+            -c 'python3 -m pymorphosonic setup && python3 -m pymorphosonic run'
+          rc=$?
+          set -e
+          test "$rc" -ne 0 && test ! -f oor_out/output_data.zip \
+            && echo "PASS: out-of-domain rejected (rc=$rc), no success zip" \
+            || { echo "FAIL: out-of-domain not rejected cleanly"; exit 1; }
