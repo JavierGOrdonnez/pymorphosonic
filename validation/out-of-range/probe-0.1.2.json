@@ -1,0 +1,73 @@
+{
+  "0.0": {
+    "peak_abs_mV": 70.27700498793054,
+    "peak_Qm": 0.0013999999998319933,
+    "n_raw": {
+      "node0": 40,
+      "node1": 40,
+      "node2": 40
+    }
+  },
+  "300000.0": {
+    "peak_abs_mV": 163.4142005979109,
+    "peak_Qm": 0.0014032780776330705,
+    "n_raw": {
+      "node0": 216,
+      "node1": 216,
+      "node2": 216
+    }
+  },
+  "600000.0": {
+    "peak_abs_mV": 212.9381846290463,
+    "peak_Qm": 0.0014032825223303815,
+    "n_raw": {
+      "node0": 207,
+      "node1": 207,
+      "node2": 207
+    }
+  },
+  "600001.0": {
+    "peak_abs_mV": 212.9570715201167,
+    "peak_Qm": 0.0014033065275563573,
+    "n_raw": {
+      "node0": 204,
+      "node1": 204,
+      "node2": 204
+    }
+  },
+  "900000.0": {
+    "peak_abs_mV": 212.94495079787845,
+    "peak_Qm": 0.001403269478324586,
+    "n_raw": {
+      "node0": 213,
+      "node1": 213,
+      "node2": 213
+    }
+  },
+  "1500000.0": {
+    "peak_abs_mV": 212.97598742941608,
+    "peak_Qm": 0.0014032941658559453,
+    "n_raw": {
+      "node0": 206,
+      "node1": 206,
+      "node2": 206
+    }
+  },
+  "max_abs_diff_vs_grid_max": {
+    "600001.0": {
+      "Vm": 12.233234442173183,
+      "Qm": 3.7090643951520754e-05
+    },
+    "900000.0": {
+      "Vm": 11.650086785280068,
+      "Qm": 1.2732431173132896e-05
+    },
+    "1500000.0": {
+      "Vm": 13.270342697533065,
+      "Qm": 6.78049487954827e-05
+    }
+  },
+  "in_grid_sensitivity_mV_per_300kPa": 49.5239840311354,
+  "above_grid_drift_mV": 0.037802800369775014,
+  "verdict": "CLAMPED/SATURATES: above grid max the response drifts only 0.038 mV vs 49.5 mV in-grid sensitivity, and is NON-monotonic in A above the grid -> the LUT-mediated drive saturates at the 600 kPa edge and the runtime NEVER raises: out-of-grid results are SILENTLY invalid"
+}
