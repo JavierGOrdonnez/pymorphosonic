@@ -82,7 +82,7 @@ T14sd | x  | remove per-job venv/pip route from wrapper; run in image env       
 T15qs | x  | CI docker integration: built image + smoke bundle; assert exit+schema      | V1rj,V3bm,V4bv
 T16wr | ~  | regen 32nm golden grid w/ pinned stack -> node-for-node tolerance report (R8gn: 16nm originals unreachable; equivalence-vs-golden is the V13sb gate) | V11yv,V13sb
 T17qe | x  | generate extended-pressure 32nm LUT; old-range equiv + new-range checks    | V5gr,V10eh
-T18xj | .  | unmyelinated LUT identity probe in pinned runtime; document required LUT   | V7fm
+T18xj | x  | unmyelinated LUT identity probe in pinned runtime; document required LUT   | V7fm
 T19ub | .  | unmyel baseline LUT reproduce + bounded-fibre validation run                   | V7fm,V9np,R4hp
 T20wn | .  | rerun affected 32nm >600kPa conditions w/ extended LUT; mark old superseded | V14br,V10eh
 T21km | .  | Figure-3 repro harness (myel + unmyel, reference-domain LUT)               | V10eh,V14br

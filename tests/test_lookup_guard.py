@@ -84,6 +84,37 @@ def test_unmyelinated_fails_pre_sim():
         validate_request(_req(fiber_model="Unmyel"), m)
 
 
+def _useg_entry(file="SUseg_lookups_32nm_500kHz.pkl", radius=32e-9, amax=600e3):
+    return build_entry(
+        file=file,
+        sha256="1" * 64,
+        neuron_model="SUseg",
+        fiber_models=["Unmyel"],
+        sonophore_radius_m=radius,
+        frequency_hz=500e3,
+        a_grid_pa=[0.0, 100.0, amax],
+        qm_grid_cm2=[-8.5e-4, 0.0, 5.0e-4],
+        fs_grid=[0.01, 0.5, 1.0],
+        domain_class="reference" if amax <= 600e3 else "extended",
+    )
+
+
+def test_unmyelinated_routes_to_suseg_entry():
+    # R7un: a manifested SUseg table (SundtSegment) serves Unmyel requests;
+    # myelinated requests must never be served by it and vice versa.
+    m = _manifest(_fh_entry(), _useg_entry())
+    entry = validate_request(_req(fiber_model="Unmyel"), m)
+    assert entry["file"] == "SUseg_lookups_32nm_500kHz.pkl"
+    assert entry["neuron_model"] == "SUseg"
+    assert validate_request(_req(), m)["file"].startswith("FHnode")
+
+
+def test_unmyelinated_respects_suseg_pressure_domain():
+    m = _manifest(_fh_entry(), _useg_entry())
+    with pytest.raises(LookupRangeError, match="exceeds LUT pressure grid"):
+        validate_request(_req(fiber_model="Unmyel", amplitude_pa=1.5e6), m)
+
+
 def test_radius_mismatch_rejected():
     m = _manifest(_fh_entry(radius=16e-9))
     with pytest.raises(LookupRangeError, match="identity"):

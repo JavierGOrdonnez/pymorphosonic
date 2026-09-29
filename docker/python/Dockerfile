@@ -71,6 +71,7 @@ RUN LOOKUP_DIR=/opt/pysonic-src/PySONIC/lookups \
     && python -m pymorphosonic.lookup_manifest "${LOOKUP_DIR}" \
          --out "${LOOKUP_DIR}/lookups-manifest.json" \
          --include FHnode_lookups_32nm_500kHz.pkl \
+         --include SUseg_lookups_32nm_500kHz.pkl \
          --domain-class reference \
          --command "${SC_LUT_SOURCE}" \
     && rm -rf /opt/lookups-vendor

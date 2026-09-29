@@ -23,8 +23,11 @@ from typing import Mapping, Sequence
 MANIFEST_VERSION = 1
 DEFAULT_FIBER_MODELS_BY_NEURON = {
     # Neuron model identity used by PySONIC -> fibre models it may serve.
-    # Unmyel/Sundt deliberately absent: identity unresolved (SPEC V7fm, R5ys).
+    # SUseg = SundtSegment, the _pneuron of MorphoSONIC's UnmyelinatedFiber
+    # (SPEC R7un, measured in pinned image 0.2.0); still fails closed (V7fm)
+    # whenever the manifest lacks a SUseg entry with the requested identity.
     "FHnode": ["Myel"],
+    "SUseg": ["Unmyel"],
 }
 
 __all__ = [

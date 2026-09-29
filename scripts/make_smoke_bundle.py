@@ -13,14 +13,14 @@ import sys
 from pathlib import Path
 
 
-def main(out_dir: Path) -> int:
+def main(out_dir: Path, fiber_model: str = "Myel") -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # [fascicle, spline, D_um, node_positions(m), type] — same shape as the
     # legacy axon_details entries produced by the LMS pipeline.
     axon_details = [
         [1, [[0.0, 0.0], [10e-6, 0.0]], 10.0,
-         [[0.0, 0.0, 0.0], [10e-6, 0.0, 0.0], [20e-6, 0.0, 0.0]], "Myel"],
+         [[0.0, 0.0, 0.0], [10e-6, 0.0, 0.0], [20e-6, 0.0, 0.0]], fiber_model],
     ]
     # nodewise relative pressure (gamma); |gamma| <= 1 keeps A_node <= A.
     gamma_dicts = [{"node": [0.0, 0.5, 1.0]}]
@@ -57,4 +57,6 @@ def main(out_dir: Path) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(Path(sys.argv[1]) if len(sys.argv) > 1 else Path("validation/smoke")))
+    argv = sys.argv[1:]
+    sys.exit(main(Path(argv[0]) if argv else Path("validation/smoke"),
+                  fiber_model=argv[1] if len(argv) > 1 else "Myel"))

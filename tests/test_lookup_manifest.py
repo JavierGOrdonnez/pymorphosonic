@@ -95,6 +95,17 @@ def test_load_pkl_entry_real_layout(tmp_path):
     assert entry["frequency_hz"] == pytest.approx(500e3)
 
 
+def test_load_pkl_entry_suseg_routes_unmyelinated(tmp_path):
+    # R7un: SUseg (SundtSegment) identity infers from the file stem and
+    # defaults to serving Unmyel fibre models.
+    from pymorphosonic.lookup_manifest import load_pkl_entry
+
+    path = _write_lut_pkl(tmp_path, "SUseg_lookups_32nm_500kHz.pkl")
+    entry = load_pkl_entry(path)
+    assert entry["neuron_model"] == "SUseg"
+    assert entry["fiber_models"] == ["Unmyel"]
+
+
 def test_load_pkl_entry_unknown_model(tmp_path):
     from pymorphosonic.lookup_manifest import load_pkl_entry
 
