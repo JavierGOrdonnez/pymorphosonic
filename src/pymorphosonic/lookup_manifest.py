@@ -196,6 +196,10 @@ def main(argv=None) -> int:
                              "ambiguous same-identity variants (20celsius etc.)")
     parser.add_argument("--skip-unmatched", action="store_true",
                         help="skip tables whose neuron model is unknown (e.g. Cm_lkp)")
+    parser.add_argument("--merge", action="store_true",
+                        help="append entries into an existing --out manifest "
+                             "(e.g. adding extended-class tables beside the "
+                             "reference ones); duplicate files are refused")
     args = parser.parse_args(argv)
 
     pkls = sorted(args.lookups_dir.glob("*.pkl"))
@@ -227,7 +231,14 @@ def main(argv=None) -> int:
     if not entries:
         print("no manifest-able lookup tables", file=sys.stderr)
         return 2
-    manifest = build_manifest(entries, lookups_dir=str(args.lookups_dir))
+    if args.merge and args.out.is_file():
+        existing = json.loads(args.out.read_text()).get("entries", [])
+        entries = existing + entries  # build_manifest enforces file-uniqueness
+    try:
+        manifest = build_manifest(entries, lookups_dir=str(args.lookups_dir))
+    except ValueError as err:
+        print(f"ERROR: {err}", file=sys.stderr)
+        return 1
     problems = verify_manifest(manifest, args.lookups_dir)
     if problems:
         for problem in problems:

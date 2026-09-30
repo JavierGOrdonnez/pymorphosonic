@@ -1,0 +1,42 @@
+{
+  "registry": "pymorphosonic supersession — 32 nm reference-LUT artifacts at A > 600 kPa",
+  "task": "T20wn (SPEC V14br, B1up/R1xp/R9sc)",
+  "date": "2026-09-30",
+  "verdict": "INVALID",
+  "reason": "The pinned runtime SILENTLY saturates the mechano-electrical drive at the "
+            "600 kPa edge of the reference LUT and NEVER raises (measured B1up; "
+            "non-monotonic drift => solver jitter, not extrapolation). Any artifact whose "
+            "drive A_node = A*gamma exceeded 600 kPa under the 32 nm reference table is "
+            "out-of-grid and not valid, regardless of how plausible it looks.",
+  "affected_classes": [
+    "0.1.2-era service results (any provenance citing FHnode_lookups_32nm_500kHz.pkl "
+    "9c5177ef...) with manifest amplitude_pa > 600e3 or node-max A*gamma > 600e3",
+    "LMS sweep outputs built on those results, incl. AMPLITUDE_LIST=1500000,2000000,"
+    "2500000,3000000 recruitment/threshold analyses (thresholds derived near saturation "
+    "are the most materially affected quantities)",
+    "any figure or downstream analysis whose pipeline roots trace into the above"
+  ],
+  "severity_note": "R9sc: at a=32nm/fs=1 the fiber-level response is largely "
+                   "saturation-dominated above ~600 kPa, so some above-grid numbers "
+                   "happen to sit near true values; validity is nevertheless denied "
+                   "(V14br), and near-threshold quantities differ materially.",
+  "replacement": {
+    "mechanism": "service image 0.2.0 now bundles extended-class tables "
+                 "(domain_class=extended) beside the reference ones; the guard "
+                 "serves the tightest covering table and still rejects > 3.5 MPa",
+    "extended_identities": {
+      "FHnode_lookups_32nm_500kHz_ext3500.pkl": "d248faf9c62c283f...",
+      "SUseg_lookups_32nm_500kHz_ext3500.pkl": "e40e3a2e9533182b...",
+      "FHnode_lookups_16nm_500kHz_gen.pkl": "8b75be9ec439e137..."
+    },
+    "regenerated_evidence": "validation/affected-rerun/rerun-report.json "
+                            "(affected condition grid 650 kPa-3.4 MPa through the real "
+                            "entrypoint; per-run provenance cites extended digests; "
+                            "4 MPa rejected fail-closed)",
+    "equivalence_evidence": "validation/lut-equivalence/{ext3500-shared-vs-golden,"
+                            "extended-consumer-validation}.json (old-range values "
+                            "unchanged within jitter; extension adds genuine domain)"
+  },
+  "policy": "Future runs at A>600 kPa are valid ONLY when provenance cites an "
+            "extended-class digest from vendor-manifest/lookups-generated-20260930."
+}

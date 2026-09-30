@@ -1,8 +1,11 @@
 """Manifest tooling tests: SPEC V11yv, V13sb."""
 
 import json
+import pickle
 
 import pytest
+
+np = pytest.importorskip("numpy")
 
 from pymorphosonic.lookup_manifest import (
     axis_summary,
@@ -104,6 +107,33 @@ def test_load_pkl_entry_suseg_routes_unmyelinated(tmp_path):
     entry = load_pkl_entry(path)
     assert entry["neuron_model"] == "SUseg"
     assert entry["fiber_models"] == ["Unmyel"]
+
+
+def test_cli_merge_appends_and_refuses_duplicates(tmp_path):
+    # T20wn: extended-class tables live BESIDE reference ones in ONE manifest
+    # (guard selects tightest covering domain; V10eh identity-distinctness).
+    from pymorphosonic import lookup_manifest as lm
+
+    _write_lut_pkl(tmp_path, "FHnode_lookups_32nm_500kHz.pkl")
+    ext = np.linspace(0.0, 3.5e6, 51)
+    p = tmp_path / "FHnode_lookups_32nm_500kHz_ext3500.pkl"
+    p.write_bytes(pickle.dumps({"refs": {
+        "a": np.array([32e-9]), "f": np.array([500e3]), "A": ext,
+        "Q": np.linspace(-1.9e-3, 1.0e-3, 5), "fs": np.linspace(0.01, 1.0, 4)},
+        "tables": {"V": np.zeros((1, 1, 51, 5, 4))}}, protocol=2))
+    out = tmp_path / "m.json"
+    assert lm.main([str(tmp_path), "--out", str(out),
+                    "--include", "FHnode_lookups_32nm_500kHz.pkl"]) == 0
+    assert lm.main([str(tmp_path), "--out", str(out), "--merge",
+                    "--domain-class", "extended",
+                    "--include", "FHnode_lookups_32nm_500kHz_ext3500.pkl"]) == 0
+    m = json.loads(out.read_text())
+    classes = {e["file"]: e["domain_class"] for e in m["entries"]}
+    assert classes["FHnode_lookups_32nm_500kHz.pkl"] == "reference"
+    assert classes["FHnode_lookups_32nm_500kHz_ext3500.pkl"] == "extended"
+    # re-merging the same file must fail (no silent duplication)
+    assert lm.main([str(tmp_path), "--out", str(out), "--merge",
+                    "--include", "FHnode_lookups_32nm_500kHz.pkl"]) != 0
 
 
 def test_load_pkl_entry_unknown_model(tmp_path):

@@ -1,0 +1,130 @@
+{
+  "task": "T20wn affected 32nm >600 kPa class rerun on extended-LUT image",
+  "supersedes": "0.1.2-era results at A>600 kPa with the 32nm reference LUT (SILENTLY saturated per B1up/R1xp -> NOT valid)",
+  "reference_digests": {
+    "FH_ref": "9c5177ef5c23829b",
+    "FH_ext": "d248faf9c62c283f",
+    "SUseg_ref": "4e947788a7c457ef",
+    "SUseg_ext": "e40e3a2e9533182b"
+  },
+  "conditions": [
+    {
+      "label": "myel-100kPa-control",
+      "fiber_model": "Myel",
+      "amplitude_pa": 100000.0,
+      "rc": 0,
+      "expected_rc": 0,
+      "lookup_file": "FHnode_lookups_32nm_500kHz.pkl",
+      "lookup_sha256_16": "9c5177ef5c23829b",
+      "domain_class": "reference",
+      "vm_finite": true,
+      "peak_abs_vm_mv": 88.90840155367924
+    },
+    {
+      "label": "myel-650kPa",
+      "fiber_model": "Myel",
+      "amplitude_pa": 650000.0,
+      "rc": 0,
+      "expected_rc": 0,
+      "lookup_file": "FHnode_lookups_32nm_500kHz_ext3500.pkl",
+      "lookup_sha256_16": "d248faf9c62c283f",
+      "domain_class": "extended",
+      "vm_finite": true,
+      "peak_abs_vm_mv": 214.33277649349313
+    },
+    {
+      "label": "myel-1MPa",
+      "fiber_model": "Myel",
+      "amplitude_pa": 1000000.0,
+      "rc": 0,
+      "expected_rc": 0,
+      "lookup_file": "FHnode_lookups_32nm_500kHz_ext3500.pkl",
+      "lookup_sha256_16": "d248faf9c62c283f",
+      "domain_class": "extended",
+      "vm_finite": true,
+      "peak_abs_vm_mv": 214.33278093005265
+    },
+    {
+      "label": "myel-1.5MPa",
+      "fiber_model": "Myel",
+      "amplitude_pa": 1500000.0,
+      "rc": 0,
+      "expected_rc": 0,
+      "lookup_file": "FHnode_lookups_32nm_500kHz_ext3500.pkl",
+      "lookup_sha256_16": "d248faf9c62c283f",
+      "domain_class": "extended",
+      "vm_finite": true,
+      "peak_abs_vm_mv": 214.33278282451735
+    },
+    {
+      "label": "myel-2MPa",
+      "fiber_model": "Myel",
+      "amplitude_pa": 2000000.0,
+      "rc": 0,
+      "expected_rc": 0,
+      "lookup_file": "FHnode_lookups_32nm_500kHz_ext3500.pkl",
+      "lookup_sha256_16": "d248faf9c62c283f",
+      "domain_class": "extended",
+      "vm_finite": true,
+      "peak_abs_vm_mv": 214.33278282451735
+    },
+    {
+      "label": "myel-2.5MPa",
+      "fiber_model": "Myel",
+      "amplitude_pa": 2500000.0,
+      "rc": 0,
+      "expected_rc": 0,
+      "lookup_file": "FHnode_lookups_32nm_500kHz_ext3500.pkl",
+      "lookup_sha256_16": "d248faf9c62c283f",
+      "domain_class": "extended",
+      "vm_finite": true,
+      "peak_abs_vm_mv": 214.33278282451735
+    },
+    {
+      "label": "myel-3MPa",
+      "fiber_model": "Myel",
+      "amplitude_pa": 3000000.0,
+      "rc": 0,
+      "expected_rc": 0,
+      "lookup_file": "FHnode_lookups_32nm_500kHz_ext3500.pkl",
+      "lookup_sha256_16": "d248faf9c62c283f",
+      "domain_class": "extended",
+      "vm_finite": true,
+      "peak_abs_vm_mv": 214.33278282451735
+    },
+    {
+      "label": "myel-3.4MPa",
+      "fiber_model": "Myel",
+      "amplitude_pa": 3400000.0,
+      "rc": 0,
+      "expected_rc": 0,
+      "lookup_file": "FHnode_lookups_32nm_500kHz_ext3500.pkl",
+      "lookup_sha256_16": "d248faf9c62c283f",
+      "domain_class": "extended",
+      "vm_finite": true,
+      "peak_abs_vm_mv": 214.33278282451735
+    },
+    {
+      "label": "myel-4MPa-beyond-ext",
+      "fiber_model": "Myel",
+      "amplitude_pa": 4000000.0,
+      "rc": 1,
+      "expected_rc": 1,
+      "note": "beyond extended grid: rejected fail-closed (V5gr)"
+    },
+    {
+      "label": "unmyel-1.5MPa",
+      "fiber_model": "Unmyel",
+      "amplitude_pa": 1500000.0,
+      "rc": 0,
+      "expected_rc": 0,
+      "lookup_file": "SUseg_lookups_32nm_500kHz_ext3500.pkl",
+      "lookup_sha256_16": "e40e3a2e9533182b",
+      "domain_class": "extended",
+      "vm_finite": true,
+      "peak_abs_vm_mv": 183.47512775478478
+    }
+  ],
+  "violations": [],
+  "ok": true
+}

@@ -29,6 +29,7 @@ jobs:
         run: |
           git lfs install  # must smudge: pointer stubs are rejected fail-closed
           sh scripts/fetch_lookups.sh
+          sh scripts/fetch_lookups.sh --generated  # extended tables; T20wn (digests committed)
       - name: LUT blobs present?
         id: luts
         run: |
@@ -69,6 +70,7 @@ jobs:
         run: |
           git lfs install  # must smudge: pointer stubs are rejected fail-closed
           sh scripts/fetch_lookups.sh
+          sh scripts/fetch_lookups.sh --generated  # extended tables; T20wn (digests committed)
       - name: LUT blobs present?
         id: luts
         run: |

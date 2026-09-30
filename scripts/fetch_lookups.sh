@@ -1,18 +1,22 @@
 #!/bin/sh
-# Fetch + verify the golden lookup-table (LUT) blobs into vendor/lookups/0.1.2.
+# Fetch + verify lookup-table (LUT) blobs into vendor/lookups/{0.1.2,generated}.
+# Modes: (default: golden) | --generated  (T20wn generated tables)
 #
 # WHY THIS EXISTS (SPEC R6rg, VALIDATION.md layer-2):
 #   The 22 reference .pkl tables (789 MB) are NOT in this repo and the upstream
 #   PySONIC GitHub-LFS objects are permanently MISSING. The only surviving copy
 #   was recovered from image pymorphosonic:0.1.2@sha256:89c0ef71... and vendored
-#   to a dedicated Git-LFS repo (default below). This script materialises them
-#   locally so `docker build` (which COPY's vendor/lookups/0.1.2) can succeed.
+#   to a dedicated Git-LFS repo (default below). The generated tables
+#   (regen_lut.py outputs, T16wr/T17qe/T20wn) live in the same blob store under
+#   lookups/generated. This script materialises either set locally so
+#   `docker build` (which COPY's vendor/lookups/) can succeed.
 #
 # INTEGRITY CONTRACT (fail closed — never warn-and-continue, mirrors V6mw/V5gr):
-#   Authoritative digests are the COMMITTED manifest
-#   vendor-manifest/lookups-0.1.2.sha256 in THIS repo — NOT the remote. Every
-#   file listed there must be present after smudge and match its sha256 exactly,
-#   or this script aborts non-zero and removes the partial tree.
+#   Authoritative digests are COMMITTED IN THIS REPO — golden:
+#   vendor-manifest/lookups-0.1.2.sha256; generated: entries[] (file,sha256)
+#   of vendor-manifest/lookups-generated-20260930.manifest.json — NOT the
+#   remote. Every listed file must be present after smudge and match its
+#   sha256 exactly, or this script aborts non-zero and removes the partial tree.
 #
 # ACCESS:
 #   The default remote is a PRIVATE repo, so a credential is required. Either:
@@ -22,19 +26,28 @@
 #   Absent a token this script fails loudly (build/integration must stay gated).
 set -eu  # POSIX: no pipefail (GitHub /bin/sh is dash)
 
+MODE="golden"
+[ "${1:-}" = "--generated" ] && MODE="generated"
+
 REPO_URL="${LOOKUPS_REPO_URL:-https://github.com/JavierGOrdonnez/pymorphosonic-lookups.git}"
-SRC_SUBDIR="lookups/0.1.2"                          # layout inside the blob repo
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-MANIFEST="$ROOT/vendor-manifest/lookups-0.1.2.sha256"
-DEST="$ROOT/vendor/lookups/0.1.2"
-[ -f "$MANIFEST" ] || { echo "FATAL: authoritative digest manifest missing: $MANIFEST"; exit 1; }
+if [ "$MODE" = generated ]; then
+  SRC_SUBDIR="lookups/generated"
+  MANIFEST_SRC="$ROOT/vendor-manifest/lookups-generated-20260930.manifest.json"
+  DEST="$ROOT/vendor/lookups/generated"
+else
+  SRC_SUBDIR="lookups/0.1.2"                     # layout inside the blob repo
+  MANIFEST_SRC="$ROOT/vendor-manifest/lookups-0.1.2.sha256"
+  DEST="$ROOT/vendor/lookups/0.1.2"
+fi
+[ -f "$MANIFEST_SRC" ] || { echo "FATAL: authoritative manifest missing: $MANIFEST_SRC"; exit 1; }
 [ -n "$REPO_URL" ] || { echo "FATAL: no LOOKUPS_REPO_URL configured"; exit 1; }
 
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/lutblob.XXXXXX")"
 cleanup() { rm -rf "$TMP"; }
 trap cleanup EXIT
 
-echo ">> fetching golden LUT blobs (git-lfs smudge) from $REPO_URL"
+echo ">> fetching $MODE LUT blobs (git-lfs smudge) from $REPO_URL"
 git -c 'lfs.concurrenttransfers=4' clone --quiet --depth 1 "$REPO_URL" "$TMP/repo"
 
 # Smudge runs during clone, but assert no pointer files survived (a missing LFS
@@ -44,17 +57,25 @@ if grep -q '^version https://git-lfs.github.com/spec/v1' "$TMP/repo/$SRC_SUBDIR"
     exit 1
 fi
 
-# Verify EVERY committed digest; reject unknown/extra tables too.
-EXPECTED="$(wc -l < "$MANIFEST" | tr -d ' ')"
+# Verify EVERY committed digest; reject unknown/extra tables too. Generated
+# mode derives the sha256sum checklist from the committed JSON manifest here
+# (authoritative copy stays in THIS repo, never the remote).
+CHECKLIST="$TMP/checklist"
+if [ "$MODE" = generated ]; then
+  python3 -c "import json,sys; m=json.load(open('$MANIFEST_SRC')); sys.stdout.write(''.join('%s  %s\n' % (e['sha256'], e['file']) for e in m['entries']))" > "$CHECKLIST"
+else
+  cp "$MANIFEST_SRC" "$CHECKLIST"
+fi
+EXPECTED="$(wc -l < "$CHECKLIST" | tr -d ' ')"
 GOT=0
-( cd "$TMP/repo/$SRC_SUBDIR" && sha256sum -c "$MANIFEST" ) || {
-    echo "FATAL: digest verification failed against $MANIFEST"; exit 1; }
+( cd "$TMP/repo/$SRC_SUBDIR" && sha256sum -c "$CHECKLIST" ) || {
+    echo "FATAL: digest verification failed against committed manifest ($MODE)"; exit 1; }
 GOT="$(find "$TMP/repo/$SRC_SUBDIR" -maxdepth 1 -name '*.pkl' | wc -l | tr -d ' ')"
 [ "$GOT" -eq "$EXPECTED" ] || {
-    echo "FATAL: expected $EXPECTED golden tables, found $GOT"; exit 1; }
+    echo "FATAL: expected $EXPECTED $MODE tables, found $GOT"; exit 1; }
 
 # Atomic-ish publish into vendor/ (only after full verification).
 mkdir -p "$DEST"
 find "$DEST" -maxdepth 1 -name '*.pkl' -delete
 cp "$TMP/repo/$SRC_SUBDIR"/*.pkl "$DEST/"
-echo "OK: $GOT golden tables verified against committed manifest -> $DEST"
+echo "OK: $GOT $MODE tables verified against committed manifest -> $DEST"

@@ -84,7 +84,7 @@ T16wr | x  | regen 32nm golden grid w/ pinned stack -> node-for-node tolerance r
 T17qe | x  | generate extended-pressure 32nm LUT; old-range equiv + new-range checks    | V5gr,V10eh
 T18xj | x  | unmyelinated LUT identity probe in pinned runtime; document required LUT   | V7fm
 T19ub | x  | unmyel baseline LUT reproduce + bounded-fibre validation run                   | V7fm,V9np,R4hp
-T20wn | .  | rerun affected 32nm >600kPa conditions w/ extended LUT; mark old superseded | V14br,V10eh
+T20wn | x  | rerun affected 32nm >600kPa conditions w/ extended LUT; mark old superseded | V14br,V10eh
 T21km | x  | Figure-3 repro harness (myel + unmyel, reference-domain LUT)               | V10eh,V14br
 T22qr | x  | add VALIDATION.md + evidence ledger + release-gate checklist                   | V14br,V10eh
 T23rf | x  | update .osparc metadata + runtime docs to real bundle/output contract      | I.metadata,I.io-out
