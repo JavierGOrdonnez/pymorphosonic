@@ -1,11 +1,10 @@
-# GitLab CI port of .github/workflows/check-image.yml (canonical store moved
-# to git.speag.com 2026-09-30). Assumes a docker-capable runner.
+# GitLab CI (canonical: git.speag.com). LUT blobs live IN this repo via
+# git-lfs (22 golden + 3 generated service-grade tables), so no external
+# fetch/secret is required. Assumes a docker-capable runner.
 #
-# Without the LOOKUPS_REPO_URL project variable the extended pipeline is
-# SKIPPED and the reference-only image still builds — the guard then rejects
-# >600 kPa drives fail-closed (honest gating; see Dockerfile NOTE branch).
-# Set LOOKUPS_REPO_URL (masked) to:
-#   https://deploy-token:<t>@git.speag.com/ordonez/pymorphosonic-lookups.git
+# scripts/fetch_lookups.sh remains available as an integrity re-verification
+# tool against the committed vendor-manifest digests (and to repopulate from
+# the mirror store git.speag.com/ordonez/pymorphosonic-lookups).
 stages: [test, build, smoke]
 
 unit:
@@ -16,13 +15,13 @@ unit:
     - PYTHONPATH=src python -m pytest tests -q
 
 build-reference-only:
+  # proves the no-generated-tables branch of the Dockerfile stays honest:
+  # reference manifest ships, guard rejects >600 kPa fail-closed
   stage: build
   image: docker:27
   services: [docker:27-dind]
-  before_script:
-    # empty vendor dirs => conditional Dockerfile branch => reference-only image
-    - mkdir -p vendor/lookups/0.1.2 vendor/lookups/generated
   script:
+    - rm -f vendor/lookups/generated/*.pkl
     - docker build -f docker/python/Dockerfile --target production
         -t "$CI_REGISTRY_IMAGE:refonly-$CI_COMMIT_SHORT_SHA" .
 
@@ -30,19 +29,21 @@ build+smoke:
   stage: smoke
   image: docker:27
   services: [docker:27-dind]
-  rules:
-    - if: $LOOKUPS_REPO_URL
   before_script:
-    - apk add --no-cache git git-lfs python3 py3-pip zip
-    - git lfs install
+    - apk add --no-cache python3 py3-pip
     - pip install --break-system-packages -q numpy
     - python3 scripts/make_smoke_bundle.py /tmp/smoke
+    - mkdir -p /tmp/out && chmod 777 /tmp/out
   script:
-    - sh scripts/fetch_lookups.sh                # fail-closed digest verify
-    - sh scripts/fetch_lookups.sh --generated
     - docker build -f docker/python/Dockerfile --target production
         -t pymorphosonic:ci .
-    - mkdir -p /tmp/out && chmod 777 /tmp/out
+    # LUT integrity: assert the checked-out (LFS-smudged) blobs against the
+    # COMMITTED authoritative digests — fail closed (V13sb):
+    - (cd vendor/lookups/0.1.2 && sha256sum -c ../../../vendor-manifest/lookups-0.1.2.sha256)
+    - python3 -c "import json,hashlib,sys;
+        m=json.load(open('vendor-manifest/lookups-generated-20260930.manifest.json'));
+        bad=[e['file'] for e in m['entries'] if hashlib.sha256(open('vendor/lookups/generated/'+e['file'],'rb').read()).hexdigest()!=e['sha256']];
+        sys.exit('DIGEST MISMATCH -> '+str(bad)) if bad else print('LFS digests OK')"
     - docker run --rm -v /tmp/smoke:/input:ro -v /tmp/out:/output pymorphosonic:ci
     - python3 -c "import zipfile; z=zipfile.ZipFile('/tmp/out/output_data.zip');
         n=set(z.namelist());

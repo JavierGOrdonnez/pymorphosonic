@@ -194,7 +194,12 @@ references/input.zip
 
 # vendored golden LUT blobs (789 MB, recovered from pymorphosonic:0.1.2 image;
 # GitHub LFS objects missing upstream + >100MB files — storage decision pending, see SPEC R6rg)
-vendor/
+vendor/**
+!vendor/**/
+!vendor/lookups/0.1.2/*.pkl
+!vendor/lookups/generated/FHnode_lookups_32nm_500kHz_ext3500.pkl
+!vendor/lookups/generated/FHnode_lookups_16nm_500kHz_gen.pkl
+!vendor/lookups/generated/SUseg_lookups_32nm_500kHz_ext3500.pkl
 
 # local integration scratch (CI-equivalent runs)
 ci_out/
