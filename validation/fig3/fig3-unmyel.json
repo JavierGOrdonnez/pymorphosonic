@@ -1,0 +1,306 @@
+{
+  "task": "T21km paper Fig-3 repro (fiber models - firing rate analysis.ipynb)",
+  "model": "unmyel",
+  "fiber": "UnmyelinatedFiber(fiberD = 800.0 nm, 229 nodes, a=32.0 nm, fs=80%)",
+  "fiber_length_m": 0.005,
+  "conditions": {
+    "a_m": 3.2e-08,
+    "f_hz": 500000.0,
+    "fs": 0.8,
+    "A_pa": 300000.0,
+    "source": "GaussianAcousticSource sigma=length/10",
+    "toffset_s": 0.003,
+    "tons_s": [
+      0.0008,
+      0.008,
+      0.08
+    ],
+    "dt_s": 1e-05,
+    "fr_convention": "1/mean ISI @last section, NaN if <2 spikes"
+  },
+  "lookup_identity": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "neuron_model": "SUseg",
+    "pressure_max_pa": 599999.9999999997,
+    "guard_rejected_700kPa": true
+  },
+  "bounded_run": {
+    "max_tstim_s": 0.15,
+    "skipped_low_prf_points": 62,
+    "skipped": [
+      {
+        "ton_s": 0.0008,
+        "prf_hz": 12.500000000000002,
+        "tstim_s": 0.7208,
+        "reason": "tstim > 0.15s bound"
+      },
+      {
+        "ton_s": 0.0008,
+        "prf_hz": 14.64620200334134,
+        "tstim_s": 0.6153,
+        "reason": "tstim > 0.15s bound"
+      },
+      {
+        "ton_s": 0.0008,
+        "prf_hz": 17.16089864981438,
+        "tstim_s": 0.5252,
+        "reason": "tstim > 0.15s bound"
+      },
+      {
+        "ton_s": 0.0008,
+        "prf_hz": 20.107359054723926,
+        "tstim_s": 0.4484,
+        "reason": "tstim > 0.15s bound"
+      },
+      {
+        "ton_s": 0.0008,
+        "prf_hz": 23.559715397536095,
+        "tstim_s": 0.3828,
+        "reason": "tstim > 0.15s bound"
+      },
+      {
+        "ton_s": 0.0008,
+        "prf_hz": 27.60482806828358,
+        "tstim_s": 0.3268,
+        "reason": "tstim > 0.15s bound"
+      },
+      {
+        "ton_s": 0.0008,
+        "prf_hz": 32.344471052447055,
+        "tstim_s": 0.2791,
+        "reason": "tstim > 0.15s bound"
+      },
+      {
+        "ton_s": 0.0008,
+        "prf_hz": 37.89789253802928,
+        "tstim_s": 0.2383,
+        "reason": "tstim > 0.15s bound"
+      },
+      {
+        "ton_s": 0.0008,
+        "prf_hz": 44.40481516903192,
+        "tstim_s": 0.2035,
+        "reason": "tstim > 0.15s bound"
+      },
+      {
+        "ton_s": 0.0008,
+        "prf_hz": 52.02895143093415,
+        "tstim_s": 0.1738,
+        "reason": "tstim > 0.15s bound"
+      },
+      {
+        "ton_s": 0.008,
+        "prf_hz": 10.0,
+        "tstim_s": 0.908,
+        "reason": "tstim > 0.15s bound"
+      },
+      {
+        "ton_s": 0.008,
+        "prf_hz": 10.9062129348353,
+        "tstim_s": 0.8332,
+        "reason": "tstim > 0.15s bound"
+      }
+    ],
+    "truncated_by_budget": false
+  },
+  "curves": [
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 60.96212261435976,
+      "tstim_s": 0.1484,
+      "fr_hz": NaN,
+      "peak_abs_vm_mv": null
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 71.4290849889901,
+      "tstim_s": 0.1268,
+      "fr_hz": NaN,
+      "peak_abs_vm_mv": null
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 83.6931846130068,
+      "tstim_s": 0.1083,
+      "fr_hz": NaN,
+      "peak_abs_vm_mv": null
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 98.06298305160294,
+      "tstim_s": 0.0926,
+      "fr_hz": NaN,
+      "peak_abs_vm_mv": null
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 114.90002070592118,
+      "tstim_s": 0.0791,
+      "fr_hz": NaN,
+      "peak_abs_vm_mv": null
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 134.62791307576185,
+      "tstim_s": 0.0677,
+      "fr_hz": NaN,
+      "peak_abs_vm_mv": null
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 157.74300881567103,
+      "tstim_s": 0.0579,
+      "fr_hz": NaN,
+      "peak_abs_vm_mv": null
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 184.82687773833365,
+      "tstim_s": 0.0495,
+      "fr_hz": NaN,
+      "peak_abs_vm_mv": null
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 216.56094296020046,
+      "tstim_s": 0.0424,
+      "fr_hz": NaN,
+      "peak_abs_vm_mv": null
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 253.7436253303343,
+      "tstim_s": 0.0363,
+      "fr_hz": NaN,
+      "peak_abs_vm_mv": null
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 297.3104314918585,
+      "tstim_s": 0.0311,
+      "fr_hz": NaN,
+      "peak_abs_vm_mv": null
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 348.357490986427,
+      "tstim_s": 0.0266,
+      "fr_hz": NaN,
+      "peak_abs_vm_mv": null
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 408.1691345891498,
+      "tstim_s": 0.0228,
+      "fr_hz": 210.97046413506305,
+      "peak_abs_vm_mv": 70.46776055945251
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 478.25020773773576,
+      "tstim_s": 0.0196,
+      "fr_hz": 231.48148148151424,
+      "peak_abs_vm_mv": 70.47005238765017
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 560.3639320533473,
+      "tstim_s": 0.0169,
+      "fr_hz": 245.70024570024933,
+      "peak_abs_vm_mv": 70.4713279285825
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 656.5762675391976,
+      "tstim_s": 0.0145,
+      "fr_hz": NaN,
+      "peak_abs_vm_mv": null
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 769.3078915983167,
+      "tstim_s": 0.0125,
+      "fr_hz": NaN,
+      "peak_abs_vm_mv": null
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 901.395102649086,
+      "tstim_s": 0.0108,
+      "fr_hz": NaN,
+      "peak_abs_vm_mv": null
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 1056.1611806576898,
+      "tstim_s": 0.0093,
+      "fr_hz": NaN,
+      "peak_abs_vm_mv": null
+    },
+    {
+      "ton_s": 0.0008,
+      "prf_hz": 1237.5,
+      "tstim_s": 0.0081,
+      "fr_hz": NaN,
+      "peak_abs_vm_mv": null
+    },
+    {
+      "ton_s": 0.008,
+      "prf_hz": 67.42600041094174,
+      "tstim_s": 0.1415,
+      "fr_hz": 67.68189509308888,
+      "peak_abs_vm_mv": 70.67229728432193
+    },
+    {
+      "ton_s": 0.008,
+      "prf_hz": 73.53623178260231,
+      "tstim_s": 0.1304,
+      "fr_hz": 73.90983000741613,
+      "peak_abs_vm_mv": 70.66451563324782
+    },
+    {
+      "ton_s": 0.008,
+      "prf_hz": 80.20018022464646,
+      "tstim_s": 0.1202,
+      "fr_hz": 80.67407673003957,
+      "peak_abs_vm_mv": 70.64916130352103
+    },
+    {
+      "ton_s": 0.008,
+      "prf_hz": 87.46802429421615,
+      "tstim_s": 0.1109,
+      "fr_hz": 88.26125330982391,
+      "peak_abs_vm_mv": 70.62269549002531
+    },
+    {
+      "ton_s": 0.008,
+      "prf_hz": 95.39448979420686,
+      "tstim_s": 0.1023,
+      "fr_hz": 108.55405992186718,
+      "peak_abs_vm_mv": 70.60969706209441
+    },
+    {
+      "ton_s": 0.008,
+      "prf_hz": 104.03926185055936,
+      "tstim_s": 0.0945,
+      "fr_hz": 159.21616656462967,
+      "peak_abs_vm_mv": 70.4752021330471
+    },
+    {
+      "ton_s": 0.008,
+      "prf_hz": 113.46743433252868,
+      "tstim_s": 0.0873,
+      "fr_hz": 159.17230401911536,
+      "peak_abs_vm_mv": 70.47515383390193
+    },
+    {
+      "ton_s": 0.008,
+      "prf_hz": 123.75000000000001,
+      "tstim_s": 0.0807,
+      "fr_hz": 142.87693533303712,
+      "peak_abs_vm_mv": 70.47494506811796
+    }
+  ],
+  "fr_points_non_nan": 11
+}
