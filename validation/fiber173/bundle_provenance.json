@@ -1,0 +1,20 @@
+{
+  "source_dir": "/home/ordonez/osparc-pipelines/LMSUltrasoundPipeline/ToPymorphosonic/data/outputs/metric_single",
+  "source_sha256": {
+    "axon_details.pkl": "3263e965364736c05a03b54326cf497ec16422e2b7bdfa36c84153973aabbfe0",
+    "pressure_at_nodes.pkl": "f66ace1fb366e99a7485beb33dd040d7889ed6e32b334c9976652c983e6037e3"
+  },
+  "fiber_index": 173,
+  "D_um": 0.65,
+  "nnodes": 2175,
+  "model": "Unmyel",
+  "p_max_pa": 17.981412581456766,
+  "gamma_min": 0.010919831673015511,
+  "gamma_max": 0.9986808874765558,
+  "gamma_mean": 0.1591300590458076,
+  "anchor": {
+    "host_wall_s": 29.04,
+    "activation": "0/1",
+    "source": "LMS HANDOFF-NeuronSim-PyMorphoSONIC.md 2026-09-16"
+  }
+}
