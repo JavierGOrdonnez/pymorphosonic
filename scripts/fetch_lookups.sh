@@ -3,13 +3,15 @@
 # Modes: (default: golden) | --generated  (T20wn generated tables)
 #
 # WHY THIS EXISTS (SPEC R6rg, VALIDATION.md layer-2):
-#   The 22 reference .pkl tables (789 MB) are NOT in this repo and the upstream
-#   PySONIC GitHub-LFS objects are permanently MISSING. The only surviving copy
-#   was recovered from image pymorphosonic:0.1.2@sha256:89c0ef71... and vendored
-#   to a dedicated Git-LFS repo (default below). The generated tables
-#   (regen_lut.py outputs, T16wr/T17qe/T20wn) live in the same blob store under
-#   lookups/generated. This script materialises either set locally so
-#   `docker build` (which COPY's vendor/lookups/) can succeed.
+#   HISTORICAL: the 22 reference .pkl tables (789 MB) were absent from the
+#   upstream repo (PySONIC GitHub-LFS objects permanently MISSING); the only
+#   surviving copy was recovered from image pymorphosonic:0.1.2@sha256:89c0ef71...
+#   SINCE 2026-09-30 all 25 service blobs (22 golden + 3 generated) are tracked
+#   IN THIS REPO via git-lfs, so a normal clone+smudge is the primary path.
+#   This script is now an OPTIONAL tool: (1) re-verify a working copy against
+#   the committed digests, (2) repopulate from the mirror store
+#   (default remote below) if `git lfs pull` is unavailable. `docker build`
+#   itself no longer depends on it.
 #
 # INTEGRITY CONTRACT (fail closed — never warn-and-continue, mirrors V6mw/V5gr):
 #   Authoritative digests are COMMITTED IN THIS REPO — golden:
