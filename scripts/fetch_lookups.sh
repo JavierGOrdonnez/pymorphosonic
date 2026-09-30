@@ -19,17 +19,18 @@
 #   sha256 exactly, or this script aborts non-zero and removes the partial tree.
 #
 # ACCESS:
-#   The default remote is a PRIVATE repo, so a credential is required. Either:
-#     * local: any git credential helper that can read the repo (gh auth works), or
-#     * CI:    set env LOOKUPS_REPO_URL with an embedded read-only token, e.g.
-#              https://x-access-token:${LOOKUPS_REPO_TOKEN}@github.com/<owner>/<repo>
-#   Absent a token this script fails loudly (build/integration must stay gated).
+#   Default remote: company GitLab LFS store (git.speag.com, SSH locally).
+#   CI override (https + read_repository deploy token):
+#     LOOKUPS_REPO_URL=https://deploy-token:<t>@git.speag.com/ordonez/pymorphosonic-lookups.git
+#   Store relocated from private GitHub 2026-09-30 (old repo retired);
+#   integrity never relied on the store — authoritative digests are COMMITTED
+#   in THIS repo (V11yv/R6rg). Unreachable store => loud failure, gates honest.
 set -eu  # POSIX: no pipefail (GitHub /bin/sh is dash)
 
 MODE="golden"
 [ "${1:-}" = "--generated" ] && MODE="generated"
 
-REPO_URL="${LOOKUPS_REPO_URL:-https://github.com/JavierGOrdonnez/pymorphosonic-lookups.git}"
+REPO_URL="${LOOKUPS_REPO_URL:-ssh://git@git.speag.com/ordonez/pymorphosonic-lookups.git}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 if [ "$MODE" = generated ]; then
   SRC_SUBDIR="lookups/generated"

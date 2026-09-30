@@ -1,0 +1,50 @@
+# GitLab CI port of .github/workflows/check-image.yml (canonical store moved
+# to git.speag.com 2026-09-30). Assumes a docker-capable runner.
+#
+# Without the LOOKUPS_REPO_URL project variable the extended pipeline is
+# SKIPPED and the reference-only image still builds — the guard then rejects
+# >600 kPa drives fail-closed (honest gating; see Dockerfile NOTE branch).
+# Set LOOKUPS_REPO_URL (masked) to:
+#   https://deploy-token:<t>@git.speag.com/ordonez/pymorphosonic-lookups.git
+stages: [test, build, smoke]
+
+unit:
+  stage: test
+  image: python:3.11-slim
+  script:
+    - pip install -q pytest numpy
+    - PYTHONPATH=src python -m pytest tests -q
+
+build-reference-only:
+  stage: build
+  image: docker:27
+  services: [docker:27-dind]
+  before_script:
+    # empty vendor dirs => conditional Dockerfile branch => reference-only image
+    - mkdir -p vendor/lookups/0.1.2 vendor/lookups/generated
+  script:
+    - docker build -f docker/python/Dockerfile --target production
+        -t "$CI_REGISTRY_IMAGE:refonly-$CI_COMMIT_SHORT_SHA" .
+
+build+smoke:
+  stage: smoke
+  image: docker:27
+  services: [docker:27-dind]
+  rules:
+    - if: $LOOKUPS_REPO_URL
+  before_script:
+    - apk add --no-cache git git-lfs python3 py3-pip zip
+    - git lfs install
+    - pip install --break-system-packages -q numpy
+    - python3 scripts/make_smoke_bundle.py /tmp/smoke
+  script:
+    - sh scripts/fetch_lookups.sh                # fail-closed digest verify
+    - sh scripts/fetch_lookups.sh --generated
+    - docker build -f docker/python/Dockerfile --target production
+        -t pymorphosonic:ci .
+    - mkdir -p /tmp/out && chmod 777 /tmp/out
+    - docker run --rm -v /tmp/smoke:/input:ro -v /tmp/out:/output pymorphosonic:ci
+    - python3 -c "import zipfile; z=zipfile.ZipFile('/tmp/out/output_data.zip');
+        n=set(z.namelist());
+        assert {'provenance.json','validation_report.json','results/neuron_sims.pickle'} <= n, n;
+        print('smoke schema OK')"
