@@ -1,0 +1,123 @@
+{
+  "a": "vendor/lookups/generated/SUseg_lookups_32nm_500kHz_ext3500.pkl",
+  "b": "vendor/lookups/0.1.2/SUseg_lookups_32nm_500kHz.pkl",
+  "a_sha256": "e40e3a2e9533182bd45f4269f6c7bba638b2eb2e6dffa691360316deab5b31de",
+  "b_sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+  "identity_match": {
+    "a": true,
+    "f": true,
+    "Q": true,
+    "fs": true
+  },
+  "shared_A_nodes": 51,
+  "drift": {
+    "V": {
+      "max_abs": 0.20929046064145496,
+      "mean_abs": 0.0013148071921682946,
+      "rel_max_vs_range": 0.0005131983083835986
+    },
+    "alphah": {
+      "max_abs": 1205971704962.3672,
+      "mean_abs": 11297540.563041233,
+      "rel_max_vs_range": 0.1037437244128449
+    },
+    "alphal": {
+      "max_abs": 2074478757710.125,
+      "mean_abs": 12272124.145812614,
+      "rel_max_vs_range": 0.003882706797275593
+    },
+    "alpham": {
+      "max_abs": 12850.230596568363,
+      "mean_abs": 2275.815019962148,
+      "rel_max_vs_range": 0.10394392160007117
+    },
+    "alphan": {
+      "max_abs": 53977782699.069336,
+      "mean_abs": 662741.4883014995,
+      "rel_max_vs_range": 0.025655564983994548
+    },
+    "betah": {
+      "max_abs": 804.5248978645786,
+      "mean_abs": 467.24407184683866,
+      "rel_max_vs_range": 0.10404332929901304
+    },
+    "betal": {
+      "max_abs": 0.20113123736288596,
+      "mean_abs": 0.20113123736288516,
+      "rel_max_vs_range": 2.0113123736288593e+29
+    },
+    "betam": {
+      "max_abs": 13218.72126423179,
+      "mean_abs": 1119.2182887486892,
+      "rel_max_vs_range": 0.10392978269074271
+    },
+    "betan": {
+      "max_abs": 1.2709272294683535e+24,
+      "mean_abs": 3.94989092784527e+18,
+      "rel_max_vs_range": 0.07461351779319297
+    }
+  },
+  "worst_by_A": {
+    "V": {
+      "A_node_index_max": 48,
+      "A_value": 420669.47090827615,
+      "drift": 0.20929046064145496
+    },
+    "alphah": {
+      "A_node_index_max": 50,
+      "A_value": 599999.9999999997,
+      "drift": 1205971704962.3672
+    },
+    "alphal": {
+      "A_node_index_max": 50,
+      "A_value": 599999.9999999997,
+      "drift": 2074478757710.125
+    },
+    "alpham": {
+      "A_node_index_max": 50,
+      "A_value": 599999.9999999997,
+      "drift": 12850.230596568363
+    },
+    "alphan": {
+      "A_node_index_max": 50,
+      "A_value": 599999.9999999997,
+      "drift": 53977782699.069336
+    },
+    "betah": {
+      "A_node_index_max": 35,
+      "A_value": 41838.32960495478,
+      "drift": 804.5248978645786
+    },
+    "betal": {
+      "A_node_index_max": 7,
+      "A_value": 290.15547205252574,
+      "drift": 0.20113123736288596
+    },
+    "betam": {
+      "A_node_index_max": 50,
+      "A_value": 599999.9999999997,
+      "drift": 13218.72126423179
+    },
+    "betan": {
+      "A_node_index_max": 50,
+      "A_value": 599999.9999999997,
+      "drift": 1.2709272294683535e+24
+    }
+  },
+  "tolerances": {
+    "V_max_abs_mV": 0.1,
+    "V_mean_abs_mV": 0.01,
+    "gate_rel_max": 0.01
+  },
+  "violations": [
+    "V max |dV|=0.2093 mV > 0.1",
+    "alphah max drift 1.206e+12 = 0.104 of span > 0.01",
+    "alpham max drift 1.285e+04 = 0.104 of span > 0.01",
+    "alphan max drift 5.398e+10 = 0.0257 of span > 0.01",
+    "betah max drift 804.5 = 0.104 of span > 0.01",
+    "betal max drift 0.2011 = 2.01e+29 of span > 0.01",
+    "betam max drift 1.322e+04 = 0.104 of span > 0.01",
+    "betan max drift 1.271e+24 = 0.0746 of span > 0.01"
+  ],
+  "ok": false
+}
