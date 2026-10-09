@@ -1,0 +1,3895 @@
+{
+ "protocol": {
+  "tpulse_s": 0.0001,
+  "toffset_s": 0.0005
+ },
+ "gamma": "uniform 1.0 => A_node == amplitude_pa (max-drive condition; real fields have gamma<=1, see the fiber173/bundle profiles)",
+ "domain_policy": "every run checked against the grid of the table it actually loads (V5gr/V6mw); amplitudes never exceed the 600 kPa golden edge (V14br: no extrapolation). Routing verified by loader spy: (a,f) identity picks the file; fs is interpolated inside it.",
+ "isolation": "one pristine process per condition (maxtasksperchild=1): failed adaptive CVODE runs corrupt global NEURON state for subsequent runs in the same process.",
+ "runs": [
+  {
+   "series": "D",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-06,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.916003821858155,
+    45.9160038218582,
+    45.916003821858155
+   ],
+   "vm_max_overall_mv": 45.9160038218582,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.04569278395501897
+  },
+  {
+   "series": "D",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 2e-06,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.91600382185876,
+    45.91600382185874,
+    45.91600382185876
+   ],
+   "vm_max_overall_mv": 45.91600382185876,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.10280786198563874
+  },
+  {
+   "series": "D",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 5e-06,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.91600382185825,
+    45.91600382185824,
+    45.91600382185825
+   ],
+   "vm_max_overall_mv": 45.91600382185825,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.03545217704959214
+  },
+  {
+   "series": "D",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.91600382185821,
+    45.916003821858226,
+    45.91600382185821
+   ],
+   "vm_max_overall_mv": 45.916003821858226,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.03542817197740078
+  },
+  {
+   "series": "D",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 2e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.9160038218583,
+    45.9160038218583,
+    45.9160038218583
+   ],
+   "vm_max_overall_mv": 45.9160038218583,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.0772580829798244
+  },
+  {
+   "series": "D",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 3.2e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728
+   ],
+   "vm_max_overall_mv": -59.81135446075728,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.0288139259791933
+  },
+  {
+   "series": "D",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728
+   ],
+   "vm_max_overall_mv": -59.81135446075728,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.06050651101395488
+  },
+  {
+   "series": "D",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728
+   ],
+   "vm_max_overall_mv": -59.81135446075728,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.04059026396134868
+  },
+  {
+   "series": "D",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-06,
+   "nodes": 10,
+   "vm_max_mv": [
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728
+   ],
+   "vm_max_overall_mv": -59.81135446075728,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.02975469798548147
+  },
+  {
+   "series": "D",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 2e-06,
+   "nodes": 10,
+   "vm_max_mv": [
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728
+   ],
+   "vm_max_overall_mv": -59.81135446075728,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.030522145971190184
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 1.6e-08,
+   "f_hz": 20000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.32602163273367,
+    45.32602163273367,
+    45.32602163273367
+   ],
+   "vm_max_overall_mv": 45.32602163273367,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.02932868798961863
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 1.6e-08,
+   "f_hz": 100000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.32370334622746,
+    45.32370334622746,
+    45.32370334622746
+   ],
+   "vm_max_overall_mv": 45.32370334622746,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.07154390297364444
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 1.6e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.32905098579681,
+    45.32905098579681,
+    45.32905098579681
+   ],
+   "vm_max_overall_mv": 45.32905098579681,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.03011350700398907
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 1.6e-08,
+   "f_hz": 1000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.33112150108855,
+    45.331121501088546,
+    45.33112150108855
+   ],
+   "vm_max_overall_mv": 45.33112150108855,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.030018882011063397
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 1.6e-08,
+   "f_hz": 2000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.327372947976045,
+    45.32737294797606,
+    45.327372947976045
+   ],
+   "vm_max_overall_mv": 45.32737294797606,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.049668089020997286
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 1.6e-08,
+   "f_hz": 3000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.34296786589036,
+    45.342967865890365,
+    45.34296786589036
+   ],
+   "vm_max_overall_mv": 45.342967865890365,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.1211757289711386
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 1.6e-08,
+   "f_hz": 4000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.374532631423506,
+    45.374532631423484,
+    45.374532631423506
+   ],
+   "vm_max_overall_mv": 45.374532631423506,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.19170051498804241
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 20000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.90803624311883,
+    45.90803624311883,
+    45.90803624311883
+   ],
+   "vm_max_overall_mv": 45.90803624311883,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.07585449400357902
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 100000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.90823728403299,
+    45.90823728403301,
+    45.90823728403299
+   ],
+   "vm_max_overall_mv": 45.90823728403301,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.0662053240230307
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.91600382185821,
+    45.916003821858226,
+    45.91600382185821
+   ],
+   "vm_max_overall_mv": 45.916003821858226,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.08161050401395187
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 1000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.93036328535845,
+    45.93036328535847,
+    45.93036328535845
+   ],
+   "vm_max_overall_mv": 45.93036328535847,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.12525890301913023
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 2000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.95561615781318,
+    45.95561615781318,
+    45.95561615781318
+   ],
+   "vm_max_overall_mv": 45.95561615781318,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.06400024198228493
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 3000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.9605403408694,
+    45.9605403408694,
+    45.9605403408694
+   ],
+   "vm_max_overall_mv": 45.9605403408694,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.08297536004101858
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 4000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.95624746908906,
+    45.95624746908905,
+    45.95624746908906
+   ],
+   "vm_max_overall_mv": 45.95624746908906,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.046540518989786506
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 6.4e-08,
+   "f_hz": 20000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    46.24074484141654,
+    46.24074484141657,
+    46.24074484141654
+   ],
+   "vm_max_overall_mv": 46.24074484141657,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.07103362999623641
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 6.4e-08,
+   "f_hz": 100000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    46.24245123885272,
+    46.24245123885273,
+    46.24245123885272
+   ],
+   "vm_max_overall_mv": 46.24245123885273,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.061724363011308014
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 6.4e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    46.26730943891793,
+    46.26730943891794,
+    46.26730943891793
+   ],
+   "vm_max_overall_mv": 46.26730943891794,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.07459025998832658
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 6.4e-08,
+   "f_hz": 1000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    46.286630041334796,
+    46.286630041334774,
+    46.286630041334796
+   ],
+   "vm_max_overall_mv": 46.286630041334796,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.07640076999086887
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 6.4e-08,
+   "f_hz": 2000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    46.292823391348975,
+    46.29282339134893,
+    46.292823391348975
+   ],
+   "vm_max_overall_mv": 46.292823391348975,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.06436649296665564
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 6.4e-08,
+   "f_hz": 3000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    46.29292345985597,
+    46.29292345985597,
+    46.29292345985597
+   ],
+   "vm_max_overall_mv": 46.29292345985597,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.08481661800760776
+  },
+  {
+   "series": "af",
+   "model": "Myel",
+   "a_m": 6.4e-08,
+   "f_hz": 4000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    46.276338617807276,
+    46.276338617807276,
+    46.276338617807276
+   ],
+   "vm_max_overall_mv": 46.276338617807276,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_fs1.00.pkl",
+    "sha256": "2d45f9776f5d1514d61fb3f8bfce53bef03bc2fa212e02d0f068d2a3ea8c31a0",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.04891462897649035
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 1.6e-08,
+   "f_hz": 20000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.365080779135184,
+    -60.365080779135184,
+    -60.365080779135184,
+    -60.365080779135184,
+    -60.365080779135184,
+    -60.365080779135184,
+    -60.365080779135184,
+    -60.365080779135184,
+    -60.365080779135184,
+    -60.365080779135184
+   ],
+   "vm_max_overall_mv": -60.365080779135184,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.04626278695650399
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 1.6e-08,
+   "f_hz": 100000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.3650108818044,
+    -60.3650108818044,
+    -60.3650108818044,
+    -60.3650108818044,
+    -60.3650108818044,
+    -60.3650108818044,
+    -60.3650108818044,
+    -60.3650108818044,
+    -60.3650108818044,
+    -60.3650108818044
+   ],
+   "vm_max_overall_mv": -60.3650108818044,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.12525861500762403
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 1.6e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.364322304475735,
+    -60.364322304475735,
+    -60.364322304475735,
+    -60.364322304475735,
+    -60.364322304475735,
+    -60.364322304475735,
+    -60.364322304475735,
+    -60.364322304475735,
+    -60.364322304475735,
+    -60.364322304475735
+   ],
+   "vm_max_overall_mv": -60.364322304475735,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.05453819700051099
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 1.6e-08,
+   "f_hz": 1000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.362813494785556,
+    -60.362813494785556,
+    -60.362813494785556,
+    -60.362813494785556,
+    -60.362813494785556,
+    -60.362813494785556,
+    -60.362813494785556,
+    -60.362813494785556,
+    -60.362813494785556,
+    -60.362813494785556
+   ],
+   "vm_max_overall_mv": -60.362813494785556,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.03190883301431313
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 1.6e-08,
+   "f_hz": 2000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.360553375962056,
+    -60.360553375962056,
+    -60.360553375962056,
+    -60.360553375962056,
+    -60.360553375962056,
+    -60.360553375962056,
+    -60.360553375962056,
+    -60.360553375962056,
+    -60.360553375962056,
+    -60.360553375962056
+   ],
+   "vm_max_overall_mv": -60.360553375962056,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.06470151100074872
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 1.6e-08,
+   "f_hz": 3000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.35600172858926,
+    -60.35600172858926,
+    -60.35600172858926,
+    -60.35600172858926,
+    -60.35600172858926,
+    -60.35600172858926,
+    -60.35600172858926,
+    -60.35600172858926,
+    -60.35600172858926,
+    -60.35600172858926
+   ],
+   "vm_max_overall_mv": -60.35600172858926,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.029836264031473547
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 1.6e-08,
+   "f_hz": 4000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.353616658369106,
+    -60.353616658369106,
+    -60.353616658369106,
+    -60.353616658369106,
+    -60.353616658369106,
+    -60.353616658369106,
+    -60.353616658369106,
+    -60.353616658369106,
+    -60.353616658369106,
+    -60.353616658369106
+   ],
+   "vm_max_overall_mv": -60.353616658369106,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.03183303901460022
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 20000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -59.81585049914081,
+    -59.81585049914081,
+    -59.81585049914081,
+    -59.81585049914081,
+    -59.81585049914081,
+    -59.81585049914081,
+    -59.81585049914081,
+    -59.81585049914081,
+    -59.81585049914081,
+    -59.81585049914081
+   ],
+   "vm_max_overall_mv": -59.81585049914081,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.06313528801547363
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 100000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -59.815503587812934,
+    -59.815503587812934,
+    -59.815503587812934,
+    -59.815503587812934,
+    -59.815503587812934,
+    -59.815503587812934,
+    -59.815503587812934,
+    -59.815503587812934,
+    -59.815503587812934,
+    -59.815503587812934
+   ],
+   "vm_max_overall_mv": -59.815503587812934,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.033547119004651904
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728
+   ],
+   "vm_max_overall_mv": -59.81135446075728,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.058600048010703176
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 1000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -59.81103907314839,
+    -59.81103907314839,
+    -59.81103907314839,
+    -59.81103907314839,
+    -59.81103907314839,
+    -59.81103907314839,
+    -59.81103907314839,
+    -59.81103907314839,
+    -59.81103907314839,
+    -59.81103907314839
+   ],
+   "vm_max_overall_mv": -59.81103907314839,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.0585131419938989
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 2000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -59.79799992046589,
+    -59.79799992046589,
+    -59.79799992046589,
+    -59.79799992046589,
+    -59.79799992046589,
+    -59.79799992046589,
+    -59.79799992046589,
+    -59.79799992046589,
+    -59.79799992046589,
+    -59.79799992046589
+   ],
+   "vm_max_overall_mv": -59.79799992046589,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.026813397998921573
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 3000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -59.791516417413376,
+    -59.791516417413376,
+    -59.791516417413376,
+    -59.791516417413376,
+    -59.791516417413376,
+    -59.791516417413376,
+    -59.791516417413376,
+    -59.791516417413376,
+    -59.791516417413376,
+    -59.791516417413376
+   ],
+   "vm_max_overall_mv": -59.791516417413376,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.05919855902902782
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 4000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -59.80477561348126,
+    -59.80477561348126,
+    -59.80477561348126,
+    -59.80477561348126,
+    -59.80477561348126,
+    -59.80477561348126,
+    -59.80477561348126,
+    -59.80477561348126,
+    -59.80477561348126,
+    -59.80477561348126
+   ],
+   "vm_max_overall_mv": -59.80477561348126,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.04140048898989335
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 6.4e-08,
+   "f_hz": 20000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -58.637990579219746,
+    -58.637990579219746,
+    -58.637990579219746,
+    -58.637990579219746,
+    -58.637990579219746,
+    -58.637990579219746,
+    -58.637990579219746,
+    -58.637990579219746,
+    -58.637990579219746,
+    -58.637990579219746
+   ],
+   "vm_max_overall_mv": -58.637990579219746,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.05520729999989271
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 6.4e-08,
+   "f_hz": 100000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -58.635831074438855,
+    -58.635831074438855,
+    -58.635831074438855,
+    -58.635831074438855,
+    -58.635831074438855,
+    -58.635831074438855,
+    -58.635831074438855,
+    -58.635831074438855,
+    -58.635831074438855,
+    -58.635831074438855
+   ],
+   "vm_max_overall_mv": -58.635831074438855,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.03517543099587783
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 6.4e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -58.623515629821156,
+    -58.623515629821156,
+    -58.623515629821156,
+    -58.623515629821156,
+    -58.623515629821156,
+    -58.623515629821156,
+    -58.623515629821156,
+    -58.623515629821156,
+    -58.623515629821156,
+    -58.623515629821156
+   ],
+   "vm_max_overall_mv": -58.623515629821156,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.08250562398461625
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 6.4e-08,
+   "f_hz": 1000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -58.61842067592615,
+    -58.61842067592615,
+    -58.61842067592615,
+    -58.61842067592615,
+    -58.61842067592615,
+    -58.61842067592615,
+    -58.61842067592615,
+    -58.61842067592615,
+    -58.61842067592615,
+    -58.61842067592615
+   ],
+   "vm_max_overall_mv": -58.61842067592615,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.08375571499345824
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 6.4e-08,
+   "f_hz": 2000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -58.707432945965294,
+    -58.707432945965294,
+    -58.707432945965294,
+    -58.707432945965294,
+    -58.707432945965294,
+    -58.707432945965294,
+    -58.707432945965294,
+    -58.707432945965294,
+    -58.707432945965294,
+    -58.707432945965294
+   ],
+   "vm_max_overall_mv": -58.707432945965294,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.07024552498478442
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 6.4e-08,
+   "f_hz": 3000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -58.70518153581331,
+    -58.70518153581331,
+    -58.70518153581331,
+    -58.70518153581331,
+    -58.70518153581331,
+    -58.70518153581331,
+    -58.70518153581331,
+    -58.70518153581331,
+    -58.70518153581331,
+    -58.70518153581331
+   ],
+   "vm_max_overall_mv": -58.70518153581331,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.11112024600151926
+  },
+  {
+   "series": "af",
+   "model": "Unmyel",
+   "a_m": 6.4e-08,
+   "f_hz": 4000000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -58.82929265394186,
+    -58.82929265394186,
+    -58.82929265394186,
+    -58.82929265394186,
+    -58.82929265394186,
+    -58.82929265394186,
+    -58.82929265394186,
+    -58.82929265394186,
+    -58.82929265394186,
+    -58.82929265394186
+   ],
+   "vm_max_overall_mv": -58.82929265394186,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_fs1.00.pkl",
+    "sha256": "a4889ebae3de6dba3aae9ad861eddaa687414b1f07f6189df778f1d8b3aa997d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     1.6e-08,
+     3.2e-08,
+     6.4e-08
+    ],
+    "f": [
+     20000.0,
+     100000.0,
+     500000.0,
+     1000000.0,
+     2000000.0,
+     3000000.0,
+     4000000.0
+    ],
+    "fs_min": 1.0,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.06498899700818583
+  },
+  {
+   "series": "fs",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.05,
+   "amplitude_pa": 200000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    -69.41570302799983,
+    -69.41570302799983,
+    -69.41570302799983
+   ],
+   "vm_max_overall_mv": -69.41570302799983,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.3991946169990115
+  },
+  {
+   "series": "fs",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.05,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    -69.24828478857792,
+    -69.24828478857792,
+    -69.24828478857792
+   ],
+   "vm_max_overall_mv": -69.24828478857792,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.24733785801799968
+  },
+  {
+   "series": "fs",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.1,
+   "amplitude_pa": 200000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    -68.78561357249036,
+    -68.78561357249036,
+    -68.78561357249036
+   ],
+   "vm_max_overall_mv": -68.78561357249036,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.24217240302823484
+  },
+  {
+   "series": "fs",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.1,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    -68.43722197756989,
+    -68.43722197756989,
+    -68.43722197756989
+   ],
+   "vm_max_overall_mv": -68.43722197756989,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.21322570595657453
+  },
+  {
+   "series": "fs",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.2,
+   "amplitude_pa": 200000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    -67.36320367019412,
+    -67.36320367019412,
+    -67.36320367019412
+   ],
+   "vm_max_overall_mv": -67.36320367019412,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.38063576200511307
+  },
+  {
+   "series": "fs",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.2,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    -66.61321135258625,
+    -66.61321135258623,
+    -66.61321135258625
+   ],
+   "vm_max_overall_mv": -66.61321135258623,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.2851456050411798
+  },
+  {
+   "series": "fs",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.3,
+   "amplitude_pa": 200000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    -65.67672465418833,
+    -65.67672465418833,
+    -65.67672465418833
+   ],
+   "vm_max_overall_mv": -65.67672465418833,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.38320408802246675
+  },
+  {
+   "series": "fs",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.3,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    -64.4665599720906,
+    -64.4665599720906,
+    -64.4665599720906
+   ],
+   "vm_max_overall_mv": -64.4665599720906,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.38033725996501744
+  },
+  {
+   "series": "fs",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.4,
+   "amplitude_pa": 200000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    -63.64613867570242,
+    -63.64613867570242,
+    -63.64613867570242
+   ],
+   "vm_max_overall_mv": -63.64613867570242,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.39771004201611504
+  },
+  {
+   "series": "fs",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.4,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    -61.89283900824107,
+    -61.89283900824107,
+    -61.89283900824107
+   ],
+   "vm_max_overall_mv": -61.89283900824107,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.33698482799809426
+  },
+  {
+   "series": "fs",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.5,
+   "amplitude_pa": 200000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    -61.141940741911924,
+    -61.141940741911924,
+    -61.141940741911924
+   ],
+   "vm_max_overall_mv": -61.141940741911924,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.2521192679996602
+  },
+  {
+   "series": "fs",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.5,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    -58.6150681481175,
+    -58.6150681481175,
+    -58.6150681481175
+   ],
+   "vm_max_overall_mv": -58.6150681481175,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.41559987695654854
+  },
+  {
+   "series": "fs",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.6,
+   "amplitude_pa": 200000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    -57.88162881948496,
+    -57.88162881948496,
+    -57.88162881948496
+   ],
+   "vm_max_overall_mv": -57.88162881948496,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.23244924197206274
+  },
+  {
+   "series": "fs",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.6,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    -53.2040473360597,
+    -53.20404733605967,
+    -53.2040473360597
+   ],
+   "vm_max_overall_mv": -53.20404733605967,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.1529370630159974
+  },
+  {
+   "series": "fs",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.8,
+   "amplitude_pa": 200000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    44.179143861280245,
+    44.17914386128026,
+    44.179143861280245
+   ],
+   "vm_max_overall_mv": 44.17914386128026,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.323125202965457
+  },
+  {
+   "series": "fs",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.8,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.271226748721816,
+    45.27122674872184,
+    45.271226748721816
+   ],
+   "vm_max_overall_mv": 45.27122674872184,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.29381018597632647
+  },
+  {
+   "series": "fs",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 200000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.791743579290795,
+    45.791743579290795,
+    45.791743579290795
+   ],
+   "vm_max_overall_mv": 45.791743579290795,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.06498414801899344
+  },
+  {
+   "series": "fs",
+   "model": "Myel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 1e-05,
+   "nodes": 3,
+   "vm_max_mv": [
+    45.91600382185821,
+    45.916003821858226,
+    45.91600382185821
+   ],
+   "vm_max_overall_mv": 45.916003821858226,
+   "activation": 1,
+   "node_fraction_recruited": 1.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "FHnode_lookups_32nm_500kHz.pkl",
+    "sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.08927184395724908
+  },
+  {
+   "series": "fs",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.05,
+   "amplitude_pa": 200000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.02667927959243,
+    -60.02667927959243,
+    -60.02667927959243,
+    -60.02667927959243,
+    -60.02667927959243,
+    -60.02667927959243,
+    -60.02667927959243,
+    -60.02667927959243,
+    -60.02667927959243,
+    -60.02667927959243
+   ],
+   "vm_max_overall_mv": -60.02667927959243,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.27636263897875324
+  },
+  {
+   "series": "fs",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.05,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.02658779131724,
+    -60.02658779131724,
+    -60.02658779131724,
+    -60.02658779131724,
+    -60.02658779131724,
+    -60.02658779131724,
+    -60.02658779131724,
+    -60.02658779131724,
+    -60.02658779131724,
+    -60.02658779131724
+   ],
+   "vm_max_overall_mv": -60.02658779131724,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.15511655900627375
+  },
+  {
+   "series": "fs",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.1,
+   "amplitude_pa": 200000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.05284482441127,
+    -60.05284482441127,
+    -60.05284482441127,
+    -60.05284482441127,
+    -60.05284482441127,
+    -60.05284482441127,
+    -60.05284482441127,
+    -60.05284482441127,
+    -60.05284482441127,
+    -60.05284482441127
+   ],
+   "vm_max_overall_mv": -60.05284482441127,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.05553245195187628
+  },
+  {
+   "series": "fs",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.1,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.052360862053405,
+    -60.052360862053405,
+    -60.052360862053405,
+    -60.052360862053405,
+    -60.052360862053405,
+    -60.052360862053405,
+    -60.052360862053405,
+    -60.052360862053405,
+    -60.052360862053405,
+    -60.052360862053405
+   ],
+   "vm_max_overall_mv": -60.052360862053405,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.0944809690117836
+  },
+  {
+   "series": "fs",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.2,
+   "amplitude_pa": 200000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.101455668423625,
+    -60.101455668423625,
+    -60.101455668423625,
+    -60.101455668423625,
+    -60.101455668423625,
+    -60.101455668423625,
+    -60.101455668423625,
+    -60.101455668423625,
+    -60.101455668423625,
+    -60.101455668423625
+   ],
+   "vm_max_overall_mv": -60.101455668423625,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.10820551600772887
+  },
+  {
+   "series": "fs",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.2,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.10083708262858,
+    -60.10083708262858,
+    -60.10083708262858,
+    -60.10083708262858,
+    -60.10083708262858,
+    -60.10083708262858,
+    -60.10083708262858,
+    -60.10083708262858,
+    -60.10083708262858,
+    -60.10083708262858
+   ],
+   "vm_max_overall_mv": -60.10083708262858,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.14779794600326568
+  },
+  {
+   "series": "fs",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.3,
+   "amplitude_pa": 200000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.14781171471636,
+    -60.14781171471636,
+    -60.14781171471636,
+    -60.14781171471636,
+    -60.14781171471636,
+    -60.14781171471636,
+    -60.14781171471636,
+    -60.14781171471636,
+    -60.14781171471636,
+    -60.14781171471636
+   ],
+   "vm_max_overall_mv": -60.14781171471636,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.05525809002574533
+  },
+  {
+   "series": "fs",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.3,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.1441275156335,
+    -60.1441275156335,
+    -60.1441275156335,
+    -60.1441275156335,
+    -60.1441275156335,
+    -60.1441275156335,
+    -60.1441275156335,
+    -60.1441275156335,
+    -60.1441275156335,
+    -60.1441275156335
+   ],
+   "vm_max_overall_mv": -60.1441275156335,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.07184529496589676
+  },
+  {
+   "series": "fs",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.4,
+   "amplitude_pa": 200000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.187538670507195,
+    -60.187538670507195,
+    -60.187538670507195,
+    -60.187538670507195,
+    -60.187538670507195,
+    -60.187538670507195,
+    -60.187538670507195,
+    -60.187538670507195,
+    -60.187538670507195,
+    -60.187538670507195
+   ],
+   "vm_max_overall_mv": -60.187538670507195,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.054861298005562276
+  },
+  {
+   "series": "fs",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.4,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.18126840513792,
+    -60.18126840513792,
+    -60.18126840513792,
+    -60.18126840513792,
+    -60.18126840513792,
+    -60.18126840513792,
+    -60.18126840513792,
+    -60.18126840513792,
+    -60.18126840513792,
+    -60.18126840513792
+   ],
+   "vm_max_overall_mv": -60.18126840513792,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.29194957204163074
+  },
+  {
+   "series": "fs",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.5,
+   "amplitude_pa": 200000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.21922405448365,
+    -60.21922405448365,
+    -60.21922405448365,
+    -60.21922405448365,
+    -60.21922405448365,
+    -60.21922405448365,
+    -60.21922405448365,
+    -60.21922405448365,
+    -60.21922405448365,
+    -60.21922405448365
+   ],
+   "vm_max_overall_mv": -60.21922405448365,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.16920999600552022
+  },
+  {
+   "series": "fs",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.5,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.20507622473407,
+    -60.20507622473407,
+    -60.20507622473407,
+    -60.20507622473407,
+    -60.20507622473407,
+    -60.20507622473407,
+    -60.20507622473407,
+    -60.20507622473407,
+    -60.20507622473407,
+    -60.20507622473407
+   ],
+   "vm_max_overall_mv": -60.20507622473407,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.13750963303027675
+  },
+  {
+   "series": "fs",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.6,
+   "amplitude_pa": 200000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.23876227015353,
+    -60.23876227015353,
+    -60.23876227015353,
+    -60.23876227015353,
+    -60.23876227015353,
+    -60.23876227015353,
+    -60.23876227015353,
+    -60.23876227015353,
+    -60.23876227015353,
+    -60.23876227015353
+   ],
+   "vm_max_overall_mv": -60.23876227015353,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.07797240500804037
+  },
+  {
+   "series": "fs",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.6,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.22039139222808,
+    -60.22039139222808,
+    -60.22039139222808,
+    -60.22039139222808,
+    -60.22039139222808,
+    -60.22039139222808,
+    -60.22039139222808,
+    -60.22039139222808,
+    -60.22039139222808,
+    -60.22039139222808
+   ],
+   "vm_max_overall_mv": -60.22039139222808,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.11647329502739012
+  },
+  {
+   "series": "fs",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.8,
+   "amplitude_pa": 200000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.22708201149679,
+    -60.22708201149679,
+    -60.22708201149679,
+    -60.22708201149679,
+    -60.22708201149679,
+    -60.22708201149679,
+    -60.22708201149679,
+    -60.22708201149679,
+    -60.22708201149679,
+    -60.22708201149679
+   ],
+   "vm_max_overall_mv": -60.22708201149679,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.20717601402429864
+  },
+  {
+   "series": "fs",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 0.8,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.16897515558129,
+    -60.16897515558129,
+    -60.16897515558129,
+    -60.16897515558129,
+    -60.16897515558129,
+    -60.16897515558129,
+    -60.16897515558129,
+    -60.16897515558129,
+    -60.16897515558129,
+    -60.16897515558129
+   ],
+   "vm_max_overall_mv": -60.16897515558129,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.06042671902105212
+  },
+  {
+   "series": "fs",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 200000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -60.02505033871588,
+    -60.02505033871588,
+    -60.02505033871588,
+    -60.02505033871588,
+    -60.02505033871588,
+    -60.02505033871588,
+    -60.02505033871588,
+    -60.02505033871588,
+    -60.02505033871588,
+    -60.02505033871588
+   ],
+   "vm_max_overall_mv": -60.02505033871588,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.04146289901109412
+  },
+  {
+   "series": "fs",
+   "model": "Unmyel",
+   "a_m": 3.2e-08,
+   "f_hz": 500000.0,
+   "fs": 1.0,
+   "amplitude_pa": 400000.0,
+   "D_m": 6.5e-07,
+   "nodes": 10,
+   "vm_max_mv": [
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728,
+    -59.81135446075728
+   ],
+   "vm_max_overall_mv": -59.81135446075728,
+   "activation": 0,
+   "node_fraction_recruited": 0.0,
+   "dt_s": null,
+   "integration": "adaptive CVODE",
+   "lookup": {
+    "file": "SUseg_lookups_32nm_500kHz.pkl",
+    "sha256": "4e947788a7c457ef36f5c994e961cced123e81036b37804199eaf8fccf15af27",
+    "domain_class": "reference"
+   },
+   "axes_served": {
+    "a": [
+     3.2e-08
+    ],
+    "f": [
+     500000.0
+    ],
+    "fs_min": 0.01,
+    "fs_max": 1.0,
+    "A_max_pa": 599999.9999999997
+   },
+   "tcomp_s": 0.029995603021234274
+  }
+ ]
+}

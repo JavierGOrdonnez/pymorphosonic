@@ -1,0 +1,92 @@
+[
+  {
+    "label": "myel-100kPa-control",
+    "lookup_file": "FHnode_lookups_32nm_500kHz.pkl",
+    "domain_class": "reference",
+    "sha16": "9c5177ef5c23829b",
+    "amplitude_pa": 100000.0,
+    "fiber_model": "Myel",
+    "sections": 3
+  },
+  {
+    "label": "myel-650kPa",
+    "lookup_file": "FHnode_lookups_32nm_500kHz_ext3500.pkl",
+    "domain_class": "extended",
+    "sha16": "d248faf9c62c283f",
+    "amplitude_pa": 650000.0,
+    "fiber_model": "Myel",
+    "sections": 3
+  },
+  {
+    "label": "myel-1MPa",
+    "lookup_file": "FHnode_lookups_32nm_500kHz_ext3500.pkl",
+    "domain_class": "extended",
+    "sha16": "d248faf9c62c283f",
+    "amplitude_pa": 1000000.0,
+    "fiber_model": "Myel",
+    "sections": 3
+  },
+  {
+    "label": "myel-1.5MPa",
+    "lookup_file": "FHnode_lookups_32nm_500kHz_ext3500.pkl",
+    "domain_class": "extended",
+    "sha16": "d248faf9c62c283f",
+    "amplitude_pa": 1500000.0,
+    "fiber_model": "Myel",
+    "sections": 3
+  },
+  {
+    "label": "myel-2MPa",
+    "lookup_file": "FHnode_lookups_32nm_500kHz_ext3500.pkl",
+    "domain_class": "extended",
+    "sha16": "d248faf9c62c283f",
+    "amplitude_pa": 2000000.0,
+    "fiber_model": "Myel",
+    "sections": 3
+  },
+  {
+    "label": "myel-2.5MPa",
+    "lookup_file": "FHnode_lookups_32nm_500kHz_ext3500.pkl",
+    "domain_class": "extended",
+    "sha16": "d248faf9c62c283f",
+    "amplitude_pa": 2500000.0,
+    "fiber_model": "Myel",
+    "sections": 3
+  },
+  {
+    "label": "myel-3MPa",
+    "lookup_file": "FHnode_lookups_32nm_500kHz_ext3500.pkl",
+    "domain_class": "extended",
+    "sha16": "d248faf9c62c283f",
+    "amplitude_pa": 3000000.0,
+    "fiber_model": "Myel",
+    "sections": 3
+  },
+  {
+    "label": "myel-3.4MPa",
+    "lookup_file": "FHnode_lookups_32nm_500kHz_ext3500.pkl",
+    "domain_class": "extended",
+    "sha16": "d248faf9c62c283f",
+    "amplitude_pa": 3400000.0,
+    "fiber_model": "Myel",
+    "sections": 3
+  },
+  {
+    "label": "unmyel-1.5MPa",
+    "lookup_file": "SUseg_lookups_32nm_500kHz_ext3500.pkl",
+    "domain_class": "extended",
+    "sha16": "e40e3a2e9533182b",
+    "amplitude_pa": 1500000.0,
+    "fiber_model": "Unmyel",
+    "sections": 3
+  },
+  {
+    "label": "fiber173-100kPa",
+    "lookup_file": "SUseg_lookups_32nm_500kHz.pkl",
+    "domain_class": "reference",
+    "sha16": "4e947788a7c457ef",
+    "amplitude_pa": 100000.0,
+    "fiber_model": "Unmyel",
+    "sections": 2175
+  }
+]

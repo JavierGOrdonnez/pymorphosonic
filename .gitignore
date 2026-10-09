@@ -154,6 +154,7 @@ celerybeat.pid
 # Environments
 .env
 .venv
+.venv-viz/
 env/
 venv/
 ENV/
