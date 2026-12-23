@@ -1,0 +1,23 @@
+{
+ "task": "consumer-level receipt for FHnode 22celsius ext3500 LUT (a=32nm, f=500kHz)",
+ "date_utc": "2026-12-23",
+ "image": "simcore/services/comp/pymorphosonic:0.3.0",
+ "candidate_sha256": "97604e80db81cd9cf134e2a7a68994d407f979cfaf50e3257c6886b4616aaf5c",
+ "ext3500_36C_sha256": "d248faf9c62c283f196bad754e9491dd3eeef465ced82a2a8d63f5ed365dfb15",
+ "golden_36C_sha256": "9c5177ef5c23829b879562c4c95e6ab53d7c29c9f39d6fc7ebb5c11ca1b07b6d",
+ "swap_gate": {
+  "result": "PASS",
+  "evidence": "validate_extended_lut.py: staged dir under canonical filename resolves via (a,f) identity and loads 75 A nodes (validation/lut-equivalence/consumer-validation-22c-fh.json)"
+ },
+ "fiber_probe_fs0p5": {
+  "why_fs0p5": "fs=1.0 SennFiber resolves the geometry-INDEPENDENT FHnode_lookups_fs1.00.pkl and never opens the staged (a,f) table (pickle-open trace, SPEC B8pn); fs=0.5 forces the (a,f) identity path",
+  "fiber": "SennFiber(D=10um, nnodes=3, a=32nm, fs=0.5), GammaAcousticSource gamma=1, 500 kHz, PulsedProtocol(1e-4, 5e-4)",
+  "peaks_abs_Vm_mV": {
+   "golden36_51node": {"0.10MPa": 71.6831, "2.50MPa": 89.2587},
+   "ext36_75node": {"0.10MPa": 71.6830, "2.50MPa": 92.8482},
+   "ext22_75node": {"0.10MPa": 71.6830, "2.50MPa": 92.8482}
+  },
+  "reading": "2.5 MPa: +3.59 mV true-extension effect vs golden clamp (R9sc/B1up regime). Temperature is NOT readable at fiber peaks here: 22C kinetics (x3^-1.4 rates) leave quasi-static Vm peaks fixed, exactly as table-level drift showed (V mean 0.0027 / max 0.075 mV). Temperature proof is the rate-ratio gate in 22c-fh-vs-golden.json, not the peak."
+ },
+ "note_ext3500_bundle": "image 0.3.0 also bundles the 36C ext3500 file inside its default LOOKUP_DIR (T20wn); consumer runs here ran in staged dirs under /tmp, unaffected."
+}

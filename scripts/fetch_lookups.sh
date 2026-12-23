@@ -1,6 +1,6 @@
 #!/bin/sh
-# Fetch + verify lookup-table (LUT) blobs into vendor/lookups/{0.1.2,generated}.
-# Modes: (default: golden) | --generated  (T20wn generated tables)
+# Fetch + verify lookup-table (LUT) blobs into vendor/lookups/{0.1.2,generated,22celsius}.
+# Modes: (default: golden) | --generated  (T20wn generated tables) | --22celsius (22 C base LUTs)
 #
 # WHY THIS EXISTS (SPEC R6rg, VALIDATION.md layer-2):
 #   HISTORICAL: the 22 reference .pkl tables (789 MB) were absent from the
@@ -30,19 +30,30 @@
 set -eu  # POSIX: no pipefail (GitHub /bin/sh is dash)
 
 MODE="golden"
-[ "${1:-}" = "--generated" ] && MODE="generated"
+case "${1:-}" in
+  --generated) MODE="generated" ;;
+  --22celsius) MODE="22celsius" ;;
+esac
 
 REPO_URL="${LOOKUPS_REPO_URL:-ssh://git@git.speag.com/ordonez/pymorphosonic-lookups.git}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-if [ "$MODE" = generated ]; then
-  SRC_SUBDIR="lookups/generated"
-  MANIFEST_SRC="$ROOT/vendor-manifest/lookups-generated-20260930.manifest.json"
-  DEST="$ROOT/vendor/lookups/generated"
-else
-  SRC_SUBDIR="lookups/0.1.2"                     # layout inside the blob repo
-  MANIFEST_SRC="$ROOT/vendor-manifest/lookups-0.1.2.sha256"
-  DEST="$ROOT/vendor/lookups/0.1.2"
-fi
+case "$MODE" in
+  generated)
+    SRC_SUBDIR="lookups/generated"
+    MANIFEST_SRC="$ROOT/vendor-manifest/lookups-generated-20260930.manifest.json"
+    DEST="$ROOT/vendor/lookups/generated"
+    ;;
+  22celsius)
+    SRC_SUBDIR="lookups/22celsius"
+    MANIFEST_SRC="$ROOT/vendor-manifest/lookups-22celsius.manifest.json"
+    DEST="$ROOT/vendor/lookups/22celsius"
+    ;;
+  *)
+    SRC_SUBDIR="lookups/0.1.2"                     # layout inside the blob repo
+    MANIFEST_SRC="$ROOT/vendor-manifest/lookups-0.1.2.sha256"
+    DEST="$ROOT/vendor/lookups/0.1.2"
+    ;;
+esac
 [ -f "$MANIFEST_SRC" ] || { echo "FATAL: authoritative manifest missing: $MANIFEST_SRC"; exit 1; }
 [ -n "$REPO_URL" ] || { echo "FATAL: no LOOKUPS_REPO_URL configured"; exit 1; }
 
@@ -64,11 +75,14 @@ fi
 # mode derives the sha256sum checklist from the committed JSON manifest here
 # (authoritative copy stays in THIS repo, never the remote).
 CHECKLIST="$TMP/checklist"
-if [ "$MODE" = generated ]; then
-  python3 -c "import json,sys; m=json.load(open('$MANIFEST_SRC')); sys.stdout.write(''.join('%s  %s\n' % (e['sha256'], e['file']) for e in m['entries']))" > "$CHECKLIST"
-else
-  cp "$MANIFEST_SRC" "$CHECKLIST"
-fi
+case "$MODE" in
+  generated|22celsius)
+    python3 -c "import json,sys; m=json.load(open('$MANIFEST_SRC')); sys.stdout.write(''.join('%s  %s\n' % (e['sha256'], e['file']) for e in m['entries']))" > "$CHECKLIST"
+    ;;
+  *)
+    cp "$MANIFEST_SRC" "$CHECKLIST"
+    ;;
+esac
 EXPECTED="$(wc -l < "$CHECKLIST" | tr -d ' ')"
 GOT=0
 ( cd "$TMP/repo/$SRC_SUBDIR" && sha256sum -c "$CHECKLIST" ) || {

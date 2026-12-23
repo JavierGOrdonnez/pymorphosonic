@@ -1,0 +1,68 @@
+{
+ "candidate": "vendor/lookups/22celsius/MRGnode_lookups_32nm_500kHz_22celsius_ext3500.pkl",
+ "golden": "vendor/lookups/0.1.2/MRGnode_lookups_32nm_500kHz.pkl",
+ "neuron": "mrg",
+ "violations": [],
+ "notes": [
+  "V drift mean 0.0032/max 0.0635 mV (reported for review)"
+ ],
+ "axes": {
+  "A_nodes": 75,
+  "golden_A_nodes": 51,
+  "Q_nodes": 311,
+  "fs_nodes": 100
+ },
+ "celsius": 22.0,
+ "golden_celsius": 36.0,
+ "q10_expected": {
+  "m": 0.3315952088161873,
+  "h": 0.22523859153505918,
+  "s": 0.2147980049924181
+ },
+ "rate_ratios": {
+  "V": {
+   "dV_mean_mV": 0.003212218296636436,
+   "dV_max_mV": 0.06353418431882574
+  },
+  "alphah": {
+   "median_ratio": 0.22523653479969724,
+   "ratio_rel_std": 0.0004319730845123926,
+   "expected_q10": 0.22523859153505918
+  },
+  "alpham": {
+   "median_ratio": 0.3315945292601975,
+   "ratio_rel_std": 0.00021361893924126818,
+   "expected_q10": 0.3315952088161873
+  },
+  "alphap": {
+   "median_ratio": 0.3315945725404537,
+   "ratio_rel_std": 0.00019638070170139907,
+   "expected_q10": 0.3315952088161873
+  },
+  "alphas": {
+   "median_ratio": 0.21479800499247273,
+   "ratio_rel_std": 0.00015874461539426712,
+   "expected_q10": 0.2147980049924181
+  },
+  "betah": {
+   "median_ratio": 0.22523859153505918,
+   "ratio_rel_std": 0.00010440087723766318,
+   "expected_q10": 0.22523859153505918
+  },
+  "betam": {
+   "median_ratio": 0.3315945940616364,
+   "ratio_rel_std": 0.0004178582304234188,
+   "expected_q10": 0.3315952088161873
+  },
+  "betap": {
+   "median_ratio": 0.3315944719299806,
+   "ratio_rel_std": 0.00039578038837126677,
+   "expected_q10": 0.3315952088161873
+  },
+  "betas": {
+   "median_ratio": 0.2147980049924181,
+   "ratio_rel_std": 0.00027254120134187005,
+   "expected_q10": 0.2147980049924181
+  }
+ }
+}

@@ -201,6 +201,8 @@ vendor/**
 !vendor/lookups/generated/FHnode_lookups_32nm_500kHz_ext3500.pkl
 !vendor/lookups/generated/FHnode_lookups_16nm_500kHz_gen.pkl
 !vendor/lookups/generated/SUseg_lookups_32nm_500kHz_ext3500.pkl
+!vendor/lookups/22celsius/FHnode_lookups_32nm_500kHz_22celsius_ext3500.pkl
+!vendor/lookups/22celsius/MRGnode_lookups_32nm_500kHz_22celsius_ext3500.pkl
 
 # local integration scratch (CI-equivalent runs)
 ci_out/

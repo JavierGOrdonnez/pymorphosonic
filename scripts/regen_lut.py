@@ -21,6 +21,19 @@ Modes (grid sources, SPEC V13sb / V10eh):
               radius): ORIGINAL 16 nm tables are unreachable (dead archive
               symlinks, SPEC B6..), so this produces a fresh table.
 
+--neuron mrg selects the MRGnode point neuron (base LUT of the MRG double
+cable fibre); --neuron useg the SundtSegment (C-fibre).
+
+Temperature (--celsius, default: the pinned model default 36.0): every
+bundled table (goldens, _gen, _ext3500) is a 36 C table. PySONIC binds
+T = celsius + CELSIUS_2_KELVIN at IMPORT time in core/pneuron.py, and the
+per-gate Q10 rules (FH q10; MRG q10_mp/q10_h/q10_s) are evaluated at
+instantiation — so a temperature imprint MUST set celsius AND T on the
+class BEFORE instantiation, else the GHK/Nernst drives silently stay at
+310.15 K. This script does exactly that and asserts the imprint. When the
+requested celsius departs from the class default, the --out name must carry
+a "<c>celsius"/"<c>C" token so the artifact is identity-distinct (V10eh).
+
 The generator function is upstream run_lookups.computeAStimLookup from the
 pinned checkout (/opt/pysonic-src/scripts) — same code that made the golden
 tables; no numeric-stack deviation (V9np).
@@ -36,19 +49,29 @@ sys.path.insert(0, "/opt/pysonic-src/scripts")  # pinned generator
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--mode", choices=["equiv32", "extended", "gen16nm", "smoke"], required=True)
-parser.add_argument("--neuron", choices=["fh", "useg"], default="fh",
+parser.add_argument("--neuron", choices=["fh", "useg", "mrg"], default="fh",
                     help="fh=FrankenhaeuserHuxleyNode (myelinated node) | "
-                         "useg=SundtSegment (unmyelinated C-fibre segment)")
+                         "useg=SundtSegment (unmyelinated C-fibre segment) | "
+                         "mrg=MRGNode (MRG myelinated node)")
 parser.add_argument("--golden", default="/validation/lookup-ref/FHnode_lookups_32nm_500kHz.pkl")
 parser.add_argument("--out", required=True)
 parser.add_argument("--amax-pa", type=float, default=3.5e6, help="extension ceiling (mode=extended)")
 parser.add_argument("--n-extra", type=int, default=24, help="extra A nodes above golden max")
+parser.add_argument("--celsius", type=float, default=None,
+                    help="simulation temperature (C); default = pinned model default (36.0). "
+                         "Sets celsius AND the import-time-bound Kelvin T before instantiation "
+                         "so the q10 rate rules and GHK drives both imprint. Non-default "
+                         "values require a '<c>celsius'/'<c>C' token in --out (V10eh).")
 parser.add_argument("--mpi", action="store_true", help="multiprocess batch")
 args = parser.parse_args()
 
-from PySONIC.constants import DQ_LOOKUP  # noqa: E402
+from PySONIC.constants import CELSIUS_2_KELVIN, DQ_LOOKUP  # noqa: E402
 from PySONIC.core import NeuronalBilayerSonophore  # noqa: E402
-from PySONIC.neurons import FrankenhaeuserHuxleyNode, SundtSegment  # noqa: E402
+from PySONIC.neurons import (  # noqa: E402
+    FrankenhaeuserHuxleyNode,
+    MRGNode,
+    SundtSegment,
+)
 from PySONIC.utils import logger  # noqa: E402
 from run_lookups import computeAStimLookup  # noqa: E402
 
@@ -57,10 +80,40 @@ import logging  # noqa: E402
 logger.setLevel(logging.INFO)
 
 _NEURONS = {"fh": (FrankenhaeuserHuxleyNode, "FHnode"),
-            "useg": (SundtSegment, "SUseg")}
+            "useg": (SundtSegment, "SUseg"),
+            "mrg": (MRGNode, "MRGnode")}
 pneuron_cls, want_name = _NEURONS[args.neuron]
+
+# ── temperature imprint (must precede instantiation: q10 rules run in __new__) ──
+default_celsius = float(pneuron_cls.celsius)  # pinned class default (36.0)
+if args.celsius is not None:
+    if float(args.celsius) != default_celsius and args.mode != "smoke":
+        tok = f"{args.celsius:g}"
+        base = os.path.basename(args.out)
+        if f"{tok}celsius" not in base and f"{tok}C" not in base:
+            sys.exit(
+                f"ERROR: --celsius {args.celsius} departs from the model default "
+                f"({default_celsius:g}) — every bundled table is a {default_celsius:g} C "
+                f"table, so the artifact MUST be identity-distinct (V10eh): include "
+                f"'{tok}celsius' or '{tok}C' in the --out name ('{base}' has neither)")
+    # T is bound at import time (core/pneuron.py: T = celsius + CELSIUS_2_KELVIN):
+    # overriding celsius alone would leave GHK/Nernst drives at the import-time
+    # temperature. Override BOTH on the subclass, then instantiate so that the
+    # per-gate q10 rules (FH q10; MRG q10_mp/q10_h/q10_s) evaluate at the
+    # requested temperature.
+    pneuron_cls.celsius = float(args.celsius)
+    pneuron_cls.T = float(args.celsius) + CELSIUS_2_KELVIN
 pneuron = pneuron_cls()
 assert pneuron.name == want_name, f"unexpected neuron model {pneuron.name!r}"
+if args.celsius is not None:
+    assert float(pneuron.celsius) == float(args.celsius), "celsius not imprinted"
+    assert abs(pneuron.T - (float(args.celsius) + CELSIUS_2_KELVIN)) < 1e-9, \
+        "Kelvin T not recomputed with celsius (import-time binding override failed)"
+    q10s = {k: float(v) for k, v in vars(pneuron_cls).items() if k.startswith("q10")}
+    assert q10s, f"no q10* rate rules found on {pneuron_cls.__name__}"
+    print(f"temperature imprint: celsius={pneuron.celsius:g} "
+          f"T={pneuron.T:.2f}K | " + ", ".join(f"{k}={v:.6g}" for k, v in sorted(q10s.items())),
+          flush=True)
 
 if args.mode == "smoke":
     # tiny calibration grid: 3 A x 3 Q x 2 fs — validates the whole chain fast
@@ -93,7 +146,8 @@ for name, arr in [("A", Aref), ("fs", fsref), ("Q", Qref)]:
     assert all(isinstance(x, float) for x in arr), f"{name} must be float-typed (upstream check)"
 
 nruns = len(Aref) * len(Qref)
-print(f"mode={args.mode} a={a*1e9:.0f}nm f={f/1e3:.0f}kHz "
+print(f"mode={args.mode} neuron={pneuron.name} celsius={pneuron.celsius:g} "
+      f"T={pneuron.T:.2f}K a={a*1e9:.0f}nm f={f/1e3:.0f}kHz "
       f"A:{len(Aref)} Q:{len(Qref)} fs:{len(fsref)} -> {nruns} batch runs "
       f"(x{len(fsref)} fs sub-sim each)", flush=True)
 
